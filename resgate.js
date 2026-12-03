@@ -40,7 +40,6 @@ function resgatar(titulo, custo) {
     return;
   }
 
-  // Saldo suficiente: desconta, gera código e guarda no extrato
   var codigo = gerarCodigo();
   localStorage.setItem('ecosp_saldo', String(saldo - custo));
 
