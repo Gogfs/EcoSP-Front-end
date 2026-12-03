@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoSP Experience</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+  
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            <span>♻</span> EcoSP Experience
+        </div>
+
+        <nav class="menu">
+            <a href="#inicio" class="active">Início</a>
+            <a href="#ecopontos">Ecopontos</a>
+            <a href="#extrato">Extrato de Pontos</a>
+            <a href="#recompensas">Recompensas</a>
+        </nav>
+
+        <button class="theme-button" aria-label="Alternar tema">
+            🌙
+        </button>
+
+    </header>
+
+    <main class="home-layout" id="inicio">
+
+        <div class="left-column">
+            <section class="hero">
+
+                <h1>Sua ação transforma São Paulo</h1>
+
+                <p>
+                    Entregue seus resíduos nos postos autorizados,
+                    acumule EcoPoints e resgate benefícios exclusivos
+                    para o cidadão paulistano.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#ecopontos" class="btn-primary">
+                        📍 Encontrar Ecopontos
+                    </a>
+
+                    <a href="#recompensas" class="btn-secondary">
+                        🎁 Ver Recompensas
+                    </a>
+
+                </div>
+
+            </section>
+
+            <section class="ecopoints" id="ecopontos">
+
+                <div class="section-heading">
+
+                    <h2>📍 Ecopontos em Destaque</h2>
+
+                    <a href="#ecopontos">
+                        Ver todos os postos →
+                    </a>
+
+                </div>
+
+
+                <div class="ecopoints-grid">
+
+                    <article class="ecopoint-card">
+
+                        <span class="zone">Zona Oeste</span>
+
+                        <h3>Ecoponto Pinheiros</h3>
+
+                        <p>
+                            Praça Victor Civita, 100 • Plásticos,
+                            Vidros, Metais e Eletrônicos.
+                        </p>
+
+                        <span class="status">
+                            ● Aberto hoje até às 18h
+                        </span>
+
+                    </article>
+
+
+                    <article class="ecopoint-card">
+
+                        <span class="zone">Zona Leste</span>
+
+                        <h3>Ecoponto Mooca</h3>
+
+                        <p>
+                            Rua dos Trilhos, 800 • Plásticos,
+                            Papéis e Componentes Metálicos.
+                        </p>
+
+                        <span class="status">
+                            ● Aberto hoje até às 17h
+                        </span>
+
+                    </article>
+
+
+                    <article class="ecopoint-card">
+
+                        <span class="zone">Zona Norte</span>
+
+                        <h3>Ecoponto Santana</h3>
+
+                        <p>
+                            Av. Zaki Narchi, 500 • Coleta geral
+                            de secos, baterias e vidros.
+                        </p>
+
+                        <span class="status">
+                            ● Aberto hoje até às 18h
+                        </span>
+
+                    </article>
+
+
+                    <article class="ecopoint-card">
+
+                        <span class="zone">Zona Sul</span>
+
+                        <h3>Ecoponto Santo Amaro</h3>
+
+                        <p>
+                            Rua Arquiteto Roberto, 350 • Ponto
+                            de descarte completo com alta capacidade.
+                        </p>
+
+                        <span class="status">
+                            ● Aberto hoje até às 18h
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="right-column">
+
+            <!-- SALDO ECOLÓGICO -->
+            <section class="balance-card" id="extrato">
+
+                <span class="card-label">
+                    MEU SALDO ECOLÓGICO
+                </span>
+
+                <div class="balance-value">
+                    1.250 <small>pts</small>
+                </div>
+
+                <span class="level">
+                    ☀️ Cidadão Sustentável • Nível Prata
+                </span>
+
+                <div class="goal-heading">
+
+                    <span>Meta Mensal de Reciclagem</span>
+
+                    <strong>75%</strong>
+
+                </div>
+
+                <div class="progress-bar" role="progressbar" aria-label="Meta mensal de reciclagem" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress"></div>
+                </div>
+
+                <p>
+                    Faltam 250 pontos para subir ao Nível Ouro
+                    e liberar 20% de bônus!
+                </p>
+
+            </section>
+
+
+            <section class="impact">
+
+                <h2>🌎 Impacto Gerado</h2>
+
+                <div class="impact-grid" >
+
+                    <article class="impact-card"id="folha">
+
+                        <span>🌿</span>
+
+                        <h3>18.5</h3>
+
+                        <p>KG CO₂ EVITADO</p>
+
+                    </article>
+
+
+                    <article class="impact-card" id="agua">
+
+                        <span>💧</span>
+
+                        <h3>340</h3>
+
+                        <p>LITROS ÁGUA</p>
+
+                    </article>
+
+
+                    <article class="impact-card" id="raio">
+
+                        <span>⚡</span>
+
+                        <h3>42</h3>
+
+                        <p>KWH ENERGIA</p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- TELA 6 -->
+
+    <div class="newsletter-overlay" id="newsletterModal">
+
+        <section class="newsletter-modal">
+
+            <button
+                class="newsletter-close"
+                id="closeNewsletter"
+                aria-label="Fechar"
+            >
+                &times;
+            </button>
+
+            <div class="newsletter-icon">
+                📬
+            </div>
+
+            <h2>Fique por dentro da EcoSP!</h2>
+
+            <p>
+                Receba avisos de novos ecopontos em São Paulo,
+                mutirões ecológicos e bonificação em dobro
+                de EcoPoints diretamente no seu e-mail.
+            </p>
+
+            <form id="newsletterForm">
+
+                <input
+                    type="email"
+                    id="newsletterEmail"
+                    placeholder="Digite seu e-mail (ex: ana@sp.gov.br)"
+                    required
+                >
+
+                <button type="submit">
+                    Inscrever-se
+                </button>
+
+            </form>
+
+            <p
+                class="newsletter-feedback"
+                id="newsletterFeedback"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+    </div>
+
+    <script src="js/newsletter.js"></script>
+    <script src="js/theme.js"></script>
+
+</body>
+</html>
