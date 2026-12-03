@@ -30,7 +30,6 @@ function gerarCodigo() {
 function resgatar(titulo, custo) {
   var saldo = pegarSaldo();
 
-  // Saldo insuficiente
   if (saldo < custo) {
     mostrarMensagem('erro',
       '<strong>⚠️ Saldo insuficiente!</strong>' +
