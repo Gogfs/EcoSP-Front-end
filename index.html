@@ -1,221 +1,293 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EcoSP Experience</title>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/estilo.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoSP Experience</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+  
 </head>
+
 <body>
 
-  <input type="checkbox" id="tema" class="escondido">
+    <header class="header">
 
-  <header class="cabecalho">
-    <div class="cabecalho__interno">
-      <span class="logo">♻️ EcoSP Experience</span>
-
-      <nav aria-label="Menu principal">
-        <div class="menu">
-          <a class="menu__link" href="#inicio">Início</a>
-          <a class="menu__link" href="#ecopontos">Ecopontos</a>
-          <a class="menu__link" href="#extrato">Extrato de Pontos</a>
-          <a class="menu__link" href="#recompensas">Recompensas</a>
+        <div class="logo">
+            <span>♻</span> EcoSP Experience
         </div>
-      </nav>
 
-      <label for="tema" class="botao-tema" role="button" aria-label="Alternar tema claro/escuro"></label>
+        <nav class="menu">
+            <a href="#inicio" class="active">Início</a>
+            <a href="#ecopontos">Ecopontos</a>
+            <a href="#extrato">Extrato de Pontos</a>
+            <a href="#recompensas">Recompensas</a>
+        </nav>
+
+        <button class="theme-button" aria-label="Alternar tema">
+            🌙
+        </button>
+
+    </header>
+
+    <main class="home-layout" id="inicio">
+
+        <div class="left-column">
+            <section class="hero">
+
+                <h1>Sua ação transforma São Paulo</h1>
+
+                <p>
+                    Entregue seus resíduos nos postos autorizados,
+                    acumule EcoPoints e resgate benefícios exclusivos
+                    para o cidadão paulistano.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#ecopontos" class="btn-primary">
+                        📍 Encontrar Ecopontos
+                    </a>
+
+                    <a href="#recompensas" class="btn-secondary">
+                        🎁 Ver Recompensas
+                    </a>
+
+                </div>
+
+            </section>
+
+            <section class="ecopoints" id="ecopontos">
+
+                <div class="section-heading">
+
+                    <h2>📍 Ecopontos em Destaque</h2>
+
+                    <a href="#ecopontos">
+                        Ver todos os postos →
+                    </a>
+
+                </div>
+
+
+                <div class="ecopoints-grid">
+
+                    <article class="ecopoint-card">
+
+                        <span class="zone">Zona Oeste</span>
+
+                        <h3>Ecoponto Pinheiros</h3>
+
+                        <p>
+                            Praça Victor Civita, 100 • Plásticos,
+                            Vidros, Metais e Eletrônicos.
+                        </p>
+
+                        <span class="status">
+                            ● Aberto hoje até às 18h
+                        </span>
+
+                    </article>
+
+
+                    <article class="ecopoint-card">
+
+                        <span class="zone">Zona Leste</span>
+
+                        <h3>Ecoponto Mooca</h3>
+
+                        <p>
+                            Rua dos Trilhos, 800 • Plásticos,
+                            Papéis e Componentes Metálicos.
+                        </p>
+
+                        <span class="status">
+                            ● Aberto hoje até às 17h
+                        </span>
+
+                    </article>
+
+
+                    <article class="ecopoint-card">
+
+                        <span class="zone">Zona Norte</span>
+
+                        <h3>Ecoponto Santana</h3>
+
+                        <p>
+                            Av. Zaki Narchi, 500 • Coleta geral
+                            de secos, baterias e vidros.
+                        </p>
+
+                        <span class="status">
+                            ● Aberto hoje até às 18h
+                        </span>
+
+                    </article>
+
+
+                    <article class="ecopoint-card">
+
+                        <span class="zone">Zona Sul</span>
+
+                        <h3>Ecoponto Santo Amaro</h3>
+
+                        <p>
+                            Rua Arquiteto Roberto, 350 • Ponto
+                            de descarte completo com alta capacidade.
+                        </p>
+
+                        <span class="status">
+                            ● Aberto hoje até às 18h
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="right-column">
+
+            <!-- SALDO ECOLÓGICO -->
+            <section class="balance-card" id="extrato">
+
+                <span class="card-label">
+                    MEU SALDO ECOLÓGICO
+                </span>
+
+                <div class="balance-value">
+                    1.250 <small>pts</small>
+                </div>
+
+                <span class="level">
+                    ☀️ Cidadão Sustentável • Nível Prata
+                </span>
+
+                <div class="goal-heading">
+
+                    <span>Meta Mensal de Reciclagem</span>
+
+                    <strong>75%</strong>
+
+                </div>
+
+                <div class="progress-bar" role="progressbar" aria-label="Meta mensal de reciclagem" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress"></div>
+                </div>
+
+                <p>
+                    Faltam 250 pontos para subir ao Nível Ouro
+                    e liberar 20% de bônus!
+                </p>
+
+            </section>
+
+
+            <section class="impact">
+
+                <h2>🌎 Impacto Gerado</h2>
+
+                <div class="impact-grid" >
+
+                    <article class="impact-card"id="folha">
+
+                        <span>🌿</span>
+
+                        <h3>18.5</h3>
+
+                        <p>KG CO₂ EVITADO</p>
+
+                    </article>
+
+
+                    <article class="impact-card" id="agua">
+
+                        <span>💧</span>
+
+                        <h3>340</h3>
+
+                        <p>LITROS ÁGUA</p>
+
+                    </article>
+
+
+                    <article class="impact-card" id="raio">
+
+                        <span>⚡</span>
+
+                        <h3>42</h3>
+
+                        <p>KWH ENERGIA</p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- TELA 6 -->
+
+    <div class="newsletter-overlay" id="newsletterModal">
+
+        <section class="newsletter-modal">
+
+            <button
+                class="newsletter-close"
+                id="closeNewsletter"
+                aria-label="Fechar"
+            >
+                &times;
+            </button>
+
+            <div class="newsletter-icon">
+                📬
+            </div>
+
+            <h2>Fique por dentro da EcoSP!</h2>
+
+            <p>
+                Receba avisos de novos ecopontos em São Paulo,
+                mutirões ecológicos e bonificação em dobro
+                de EcoPoints diretamente no seu e-mail.
+            </p>
+
+            <form id="newsletterForm">
+
+                <input
+                    type="email"
+                    id="newsletterEmail"
+                    placeholder="Digite seu e-mail (ex: ana@sp.gov.br)"
+                    required
+                >
+
+                <button type="submit">
+                    Inscrever-se
+                </button>
+
+            </form>
+
+            <p
+                class="newsletter-feedback"
+                id="newsletterFeedback"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
     </div>
-  </header>
 
-  <main>
+    <script src="js/newsletter.js"></script>
+    <script src="js/theme.js"></script>
 
-    <!-- TELA 3: ECOPONTOS -->
-    <section class="tela" id="ecopontos" aria-labelledby="titulo-ecopontos">
-      <div id="tela-ecopontos">
-        <h1 class="titulo-tela" id="titulo-ecopontos">📍 Rede Municipal de Ecopontos</h1>
-        <p class="subtitulo-tela">Consulte os postos de coleta seletiva, horários de funcionamento e materiais aceitos na capital.</p>
-
-        <div class="filtros" role="radiogroup" aria-label="Filtrar ecopontos por material">
-          <span class="filtros__rotulo">Filtrar por material:</span>
-        <input type="radio" name="filtro" id="f-todos" class="escondido" checked>
-        <label for="f-todos" class="pilula">Todos os Materiais</label>
-        <input type="radio" name="filtro" id="f-plasticos" class="escondido">
-        <label for="f-plasticos" class="pilula">🧴 Plásticos</label>
-        <input type="radio" name="filtro" id="f-papeis" class="escondido">
-        <label for="f-papeis" class="pilula">📦 Papéis</label>
-        <input type="radio" name="filtro" id="f-metais" class="escondido">
-        <label for="f-metais" class="pilula">🥫 Metais</label>
-        <input type="radio" name="filtro" id="f-vidros" class="escondido">
-        <label for="f-vidros" class="pilula">🍾 Vidros</label>
-        <input type="radio" name="filtro" id="f-eletronicos" class="escondido">
-        <label for="f-eletronicos" class="pilula">💻 Eletrônicos</label>
-        </div>
-
-        <div class="grade">
-      <article class="card" data-materiais="plasticos vidros metais eletronicos">
-        <span class="badge">Zona Oeste</span>
-        <h2 class="card__nome">Ecoponto Pinheiros</h2>
-        <p class="card__endereco">📍 Praça Victor Civita, 100 • Pinheiros</p>
-        <p class="card__texto">Unidade modelo com esteira automatizada e balança digital com integração direta ao app EcoSP.</p>
-        <div class="lista-badges"><span class="badge badge--material">Plásticos</span><span class="badge badge--material">Vidros</span><span class="badge badge--material">Metais</span><span class="badge badge--material">Eletrônicos</span></div>
-        <div class="card__rodape">
-          <span class="status-aberto">Aberto • 08:00 às 18:00</span>
-          <span class="badge">+10% EcoPoints</span>
-        </div>
-      </article>
-      <article class="card" data-materiais="plasticos papeis metais">
-        <span class="badge">Zona Leste</span>
-        <h2 class="card__nome">Ecoponto Mooca</h2>
-        <p class="card__endereco">📍 Rua dos Trilhos, 800 • Mooca</p>
-        <p class="card__texto">Especializado na recepção de grandes volumes de plásticos industriais, papéis e sucata metálica.</p>
-        <div class="lista-badges"><span class="badge badge--material">Plásticos</span><span class="badge badge--material">Papéis</span><span class="badge badge--material">Metais</span></div>
-        <div class="card__rodape">
-          <span class="status-aberto">Aberto • 08:00 às 17:00</span>
-          <span class="badge">Balança Rápida</span>
-        </div>
-      </article>
-      <article class="card" data-materiais="plasticos papeis vidros eletronicos">
-        <span class="badge">Zona Norte</span>
-        <h2 class="card__nome">Ecoponto Santana</h2>
-        <p class="card__endereco">📍 Av. Zaki Narchi, 500 • Santana</p>
-        <p class="card__texto">Posto amplo com recebimento simultâneo de lixo eletrônico, pilhas, óleo de cozinha e recicláveis secos.</p>
-        <div class="lista-badges"><span class="badge badge--material">Plásticos</span><span class="badge badge--material">Papéis</span><span class="badge badge--material">Vidros</span><span class="badge badge--material">Eletrônicos</span></div>
-        <div class="card__rodape">
-          <span class="status-aberto">Aberto • 08:00 às 18:00</span>
-          <span class="badge">Ponto Completo</span>
-        </div>
-      </article>
-      <article class="card" data-materiais="plasticos papeis eletronicos">
-        <span class="badge">Zona Sul</span>
-        <h2 class="card__nome">Ecoponto Santo Amaro</h2>
-        <p class="card__endereco">📍 Rua Arquiteto Roberto, 350 • Santo Amaro</p>
-        <p class="card__texto">Local de fácil acesso ao lado da estação com depósito automatizado e suporte a descarte comunitário.</p>
-        <div class="lista-badges"><span class="badge badge--material">Plásticos</span><span class="badge badge--material">Papéis</span><span class="badge badge--material">Eletrônicos</span></div>
-        <div class="card__rodape">
-          <span class="status-aberto">Aberto • 08:00 às 18:00</span>
-          <span class="badge">Estacionamento Grátis</span>
-        </div>
-      </article>
-      <article class="card" data-materiais="metais vidros papeis">
-        <span class="badge">Zona Leste</span>
-        <h2 class="card__nome">Ecoponto Tatuapé</h2>
-        <p class="card__endereco">📍 Rua Melo Peixoto, 1200 • Tatuapé</p>
-        <p class="card__texto">Infraestrutura reforçada para vidros laminados, garrafas retornáveis, latas de alumínio e embalagens cartonadas.</p>
-        <div class="lista-badges"><span class="badge badge--material">Metais</span><span class="badge badge--material">Vidros</span><span class="badge badge--material">Papéis</span></div>
-        <div class="card__rodape">
-          <span class="status-aberto">Aberto • 08:00 às 19:00</span>
-          <span class="badge">Horário Estendido</span>
-        </div>
-      </article>
-      <article class="card" data-materiais="plasticos eletronicos">
-        <span class="badge">Zona Oeste</span>
-        <h2 class="card__nome">Ecoponto Butantã</h2>
-        <p class="card__endereco">📍 Rua Desembargador Armando, 280 • Butantã</p>
-        <p class="card__texto">Focado em descarte universitário e residencial com triagem ágil de cabos, informática e polímeros.</p>
-        <div class="lista-badges"><span class="badge badge--material">Plásticos</span><span class="badge badge--material">Eletrônicos</span></div>
-        <div class="card__rodape">
-          <span class="status-aberto">Aberto • 08:00 às 17:00</span>
-          <span class="badge">Descarte Rápido</span>
-        </div>
-      </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="tela" id="recompensas" aria-labelledby="titulo-recompensas">
-      <div class="topo-recompensas">
-        <div>
-          <h1 class="titulo-tela" id="titulo-recompensas">🎁 Catálogo de Benefícios & Recompensas</h1>
-          <p class="subtitulo-tela">Troque seus EcoPoints acumulados por descontos no IPTU, créditos de transporte e itens sustentáveis.</p>
-        </div>
-        <aside class="saldo-box" aria-live="polite">
-          <div class="saldo-box__rotulo">Saldo disponível:</div>
-          <div class="saldo-box__valor"><span id="saldo-valor">1.250</span> <small>pts</small></div>
-        </aside>
-      </div>
-
-      <div id="mensagem" class="mensagem" role="alert" hidden></div>
-
-      <div class="grade">
-      <article class="card">
-        <span class="card__categoria">Prefeitura SP</span>
-        <span class="card__icone" aria-hidden="true">🏠</span>
-        <h2 class="card__nome">Desconto de R$ 30 no IPTU Verde</h2>
-        <p class="card__texto">Abatimento direto na guia de pagamento anual do IPTU para imóveis residenciais da capital.</p>
-        <div class="card__rodape">
-          <span class="card__custo">🪙 500 EcoPoints</span>
-          <span class="card__disp">Disponível</span>
-        </div>
-        <button class="botao botao-resgatar" data-titulo="Desconto de R$ 30 no IPTU Verde" data-custo="500" aria-label="Resgatar Desconto de R$ 30 no IPTU Verde por 500 EcoPoints">Resgatar Benefício</button>
-      </article>
-      <article class="card">
-        <span class="card__categoria">Mobilidade Urbana</span>
-        <span class="card__icone" aria-hidden="true">🚌</span>
-        <h2 class="card__nome">Crédito no Bilhete Único (R$ 15)</h2>
-        <p class="card__texto">Recarga automática no cartão SPTrans utilizável em toda a rede de ônibus e metrô de SP.</p>
-        <div class="card__rodape">
-          <span class="card__custo">🪙 250 EcoPoints</span>
-          <span class="card__disp">Disponível</span>
-        </div>
-        <button class="botao botao-resgatar" data-titulo="Crédito no Bilhete Único (R$ 15)" data-custo="250" aria-label="Resgatar Crédito no Bilhete Único (R$ 15) por 250 EcoPoints">Resgatar Benefício</button>
-      </article>
-      <article class="card">
-        <span class="card__categoria">Alimentação Saudável</span>
-        <span class="card__icone" aria-hidden="true">🥗</span>
-        <h2 class="card__nome">Voucher R$ 20 na Feira Orgânica</h2>
-        <p class="card__texto">Vale-compras aceito em bancas conveniadas de produtos orgânicos nas praças públicas.</p>
-        <div class="card__rodape">
-          <span class="card__custo">🪙 180 EcoPoints</span>
-          <span class="card__disp">Disponível</span>
-        </div>
-        <button class="botao botao-resgatar" data-titulo="Voucher R$ 20 na Feira Orgânica" data-custo="180" aria-label="Resgatar Voucher R$ 20 na Feira Orgânica por 180 EcoPoints">Resgatar Benefício</button>
-      </article>
-      <article class="card">
-        <span class="card__categoria">Arborização Urbana</span>
-        <span class="card__icone" aria-hidden="true">🌱</span>
-        <h2 class="card__nome">Muda de Árvore Nativa</h2>
-        <p class="card__texto">Muda de espécie nativa da Mata Atlântica (Ipê, Pitangueira ou Quaresmeira) para plantio urbano.</p>
-        <div class="card__rodape">
-          <span class="card__custo">🪙 120 EcoPoints</span>
-          <span class="card__disp">Disponível</span>
-        </div>
-        <button class="botao botao-resgatar" data-titulo="Muda de Árvore Nativa" data-custo="120" aria-label="Resgatar Muda de Árvore Nativa por 120 EcoPoints">Resgatar Benefício</button>
-      </article>
-      <article class="card">
-        <span class="card__categoria">Casa Sustentável</span>
-        <span class="card__icone" aria-hidden="true">🪱</span>
-        <h2 class="card__nome">Kit Composteira Doméstica</h2>
-        <p class="card__texto">Composteira compacta de 3 andares com serragem e manual para reciclagem de restos de cozinha.</p>
-        <div class="card__rodape">
-          <span class="card__custo">🪙 800 EcoPoints</span>
-          <span class="card__disp">Últimas unidades</span>
-        </div>
-        <button class="botao botao-resgatar" data-titulo="Kit Composteira Doméstica" data-custo="800" aria-label="Resgatar Kit Composteira Doméstica por 800 EcoPoints">Resgatar Benefício</button>
-      </article>
-      <article class="card">
-        <span class="card__categoria">Acessórios</span>
-        <span class="card__icone" aria-hidden="true">👜</span>
-        <h2 class="card__nome">Ecobag 100% Algodão Reciclado</h2>
-        <p class="card__texto">Sacola ecológica resistente estampada com arte exclusiva da campanha EcoSP Recicla.</p>
-        <div class="card__rodape">
-          <span class="card__custo">🪙 90 EcoPoints</span>
-          <span class="card__disp">Disponível</span>
-        </div>
-        <button class="botao botao-resgatar" data-titulo="Ecobag 100% Algodão Reciclado" data-custo="90" aria-label="Resgatar Ecobag 100% Algodão Reciclado por 90 EcoPoints">Resgatar Benefício</button>
-      </article>
-      </div>
-    </section>
-
-  </main>
-
-  <nav class="nav-inferior" aria-label="Menu inferior">
-    <a class="nav-inferior__link" href="#inicio"><span aria-hidden="true">🏠</span>Início</a>
-    <a class="nav-inferior__link" href="#ecopontos"><span aria-hidden="true">📍</span>Ecopontos</a>
-    <a class="nav-inferior__link" href="#extrato"><span aria-hidden="true">📊</span>Extrato</a>
-    <a class="nav-inferior__link" href="#recompensas"><span aria-hidden="true">🎁</span>Recompensas</a>
-  </nav>
-
-  <script src="js/resgate.js"></script>
 </body>
 </html>
