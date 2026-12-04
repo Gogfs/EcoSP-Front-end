@@ -9,7 +9,8 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/home.css">
-  
+    <link rel="stylesheet" href="css/upload.css">
+
 </head>
 
 <body>
@@ -150,11 +151,48 @@
 
             </section>
 
+            <section class="upload-card" id="upload-foto">
+
+                <h2>📷 Enviar foto do resíduo</h2>
+
+                <p>
+                    Informe o protocolo do seu agendamento e anexe a foto
+                    do material que será entregue.
+                </p>
+
+                <form class="upload-form">
+
+                    <label for="uploadProtocol">Protocolo</label>
+                    <input
+                        type="text"
+                        id="uploadProtocol"
+                        name="protocol"
+                        placeholder="Ex: ECO-2026-1001"
+                        maxlength="30"
+                        required
+                    >
+
+                    <label for="uploadPhoto">Foto do resíduo</label>
+                    <input
+                        type="file"
+                        id="uploadPhoto"
+                        name="photo"
+                        accept="image/*"
+                        required
+                    >
+
+                    <button type="submit" class="upload-button">
+                        Enviar foto
+                    </button>
+
+                </form>
+
+            </section>
+
         </div>
 
         <div class="right-column">
 
-            <!-- SALDO ECOLÓGICO -->
             <section class="balance-card" id="extrato">
 
                 <span class="card-label">
@@ -235,7 +273,6 @@
 
     </main>
 
-    <!-- TELA 6 -->
 
     <div class="newsletter-overlay" id="newsletterModal">
 
