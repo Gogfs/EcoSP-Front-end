@@ -1,0 +1,78 @@
+@property --progresso {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, var(--splash-centro, #2A2D2F) 0%, var(--splash-fundo, #111214) 70%);
+  animation: splash-sumir 0.5s ease 3s forwards;
+}
+
+.splash__conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.splash__logo {
+  font-size: 4.5rem;
+  line-height: 1;
+  color: transparent;
+  text-shadow: 0 0 0 #FF7A1A;
+  filter: drop-shadow(0 0 18px rgba(255, 122, 26, 0.6));
+  animation: splash-pulsar 3s ease-in-out infinite;
+}
+
+.splash__titulo {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--cor-primaria, #FF7A1A), var(--cor-brilhante, #FF9100), var(--cor-suave, #FFD0A6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.splash__subtitulo { color: var(--splash-texto, #CFD4DA); font-size: 0.95rem; }
+
+.splash__barra {
+  width: min(360px, 80vw);
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.splash__preenchimento {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cor-primaria, #FF7A1A), var(--cor-brilhante, #FF9100));
+  animation: splash-encher 3s linear forwards;
+}
+
+.splash__porcentagem {
+  color: var(--cor-brilhante, #FF9100);
+  font-weight: 800;
+  font-size: 0.9rem;
+  counter-reset: pct var(--progresso);
+  animation: splash-contar 3s linear forwards;
+}
+.splash__porcentagem::after { content: counter(pct) "%"; }
+
+@keyframes splash-encher { to { width: 100%; } }
+@keyframes splash-contar { to { --progresso: 100; } }
+@keyframes splash-pulsar {
+  0%   { transform: rotate(0deg)   scale(1); }
+  50%  { transform: rotate(180deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+@keyframes splash-sumir { to { opacity: 0; visibility: hidden; } }
