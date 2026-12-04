@@ -16,6 +16,17 @@
     margin-bottom: 16px;
 }
 
+.upload-passo {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--fundo-badge, #FFF4EB);
+    color: var(--destaque-texto, #C2410C);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
 .upload-form {
     display: flex;
     flex-direction: column;
@@ -28,7 +39,11 @@
 }
 
 .upload-form input[type="text"],
-.upload-form input[type="file"] {
+.upload-form input[type="email"],
+.upload-form input[type="number"],
+.upload-form input[type="date"],
+.upload-form input[type="file"],
+.upload-form select {
     min-height: 44px;
     padding: 10px 12px;
     border: 1px solid var(--borda, #CFD4DA);
@@ -39,21 +54,22 @@
 }
 
 .upload-form input:focus-visible,
+.upload-form select:focus-visible,
 .upload-button:focus-visible {
     outline: 3px solid var(--cor-primaria, #FF7A1A);
     outline-offset: 2px;
 }
 
-.upload-preview {
-    max-width: 100%;
-    max-height: 220px;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 1px solid var(--borda, #CFD4DA);
+.upload-linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
 }
 
-.upload-preview[hidden] {
-    display: none;
+.upload-linha div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .upload-button {
@@ -72,20 +88,36 @@
     background: var(--cor-brilhante, #FF9100);
 }
 
-.upload-button:disabled {
-    opacity: 0.6;
-    cursor: wait;
+.upload-etapa {
+    scroll-margin-top: 90px;
 }
 
-.upload-feedback {
+.upload-etapa--foto {
+    display: none;
+}
+
+.upload-etapa--foto:target {
+    display: block;
+}
+
+.upload-card:has(.upload-etapa--foto:target) #agendamento {
+    display: none;
+}
+
+.upload-voltar {
+    display: inline-block;
     margin-top: 12px;
-    font-weight: 600;
+    color: var(--destaque-texto, #C2410C);
+    font-weight: 700;
+    text-decoration: none;
 }
 
-.upload-feedback--sucesso {
-    color: var(--sucesso-texto, #065F46);
+.upload-voltar:hover {
+    text-decoration: underline;
 }
 
-.upload-feedback--erro {
-    color: var(--erro-texto, #B91C1C);
+@media (max-width: 700px) {
+    .upload-linha {
+        grid-template-columns: 1fr;
+    }
 }
