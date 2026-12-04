@@ -153,39 +153,136 @@
 
             <section class="upload-card" id="upload-foto">
 
-                <h2>📷 Enviar foto do resíduo</h2>
+                <div class="upload-etapa" id="agendamento">
 
-                <p>
-                    Informe o protocolo do seu agendamento e anexe a foto
-                    do material que será entregue.
-                </p>
+                    <span class="upload-passo">Passo 1 de 2</span>
 
-                <form class="upload-form">
+                    <h2>📅 Agende sua entrega</h2>
 
-                    <label for="uploadProtocol">Protocolo</label>
-                    <input
-                        type="text"
-                        id="uploadProtocol"
-                        name="protocol"
-                        placeholder="Ex: ECO-2026-1001"
-                        maxlength="30"
-                        required
-                    >
+                    <p>
+                        Preencha seus dados e escolha o ecoponto e o tipo
+                        de material que você vai entregar.
+                    </p>
 
-                    <label for="uploadPhoto">Foto do resíduo</label>
-                    <input
-                        type="file"
-                        id="uploadPhoto"
-                        name="photo"
-                        accept="image/*"
-                        required
-                    >
+                    <form class="upload-form" action="#enviar-foto" method="get">
 
-                    <button type="submit" class="upload-button">
-                        Enviar foto
-                    </button>
+                        <label for="citizenName">Nome completo</label>
+                        <input
+                            type="text"
+                            id="citizenName"
+                            name="citizen_name"
+                            placeholder="Ex: Ana Souza"
+                            maxlength="150"
+                            autocomplete="name"
+                            required
+                        >
 
-                </form>
+                        <label for="citizenEmail">E-mail</label>
+                        <input
+                            type="email"
+                            id="citizenEmail"
+                            name="citizen_email"
+                            placeholder="Ex: ana@sp.gov.br"
+                            maxlength="150"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <label for="ecopointId">Ecoponto</label>
+                        <select id="ecopointId" name="ecopoint_id" required>
+                            <option value="" disabled selected>Selecione um ecoponto</option>
+                            <option value="1">Ecoponto Pinheiros</option>
+                            <option value="2">Ecoponto Mooca</option>
+                            <option value="3">Ecoponto Santana</option>
+                            <option value="4">Ecoponto Santo Amaro</option>
+                        </select>
+
+                        <label for="categoryId">Tipo de material</label>
+                        <select id="categoryId" name="category_id" required>
+                            <option value="" disabled selected>Selecione o material</option>
+                            <option value="1">Plásticos</option>
+                            <option value="2">Papéis</option>
+                            <option value="3">Metais</option>
+                            <option value="4">Vidros</option>
+                            <option value="5">Eletrônicos</option>
+                        </select>
+
+                        <div class="upload-linha">
+
+                            <div>
+                                <label for="weightKg">Peso (kg)</label>
+                                <input
+                                    type="number"
+                                    id="weightKg"
+                                    name="weight_kg"
+                                    placeholder="Ex: 2.5"
+                                    min="0.01"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+
+                            <div>
+                                <label for="scheduledDate">Data da entrega</label>
+                                <input
+                                    type="date"
+                                    id="scheduledDate"
+                                    name="scheduled_date"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="upload-button">
+                            Continuar para a foto →
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="upload-etapa upload-etapa--foto" id="enviar-foto">
+
+                    <span class="upload-passo">Passo 2 de 2</span>
+
+                    <h2>📷 Enviar foto do resíduo</h2>
+
+                    <p>
+                        Dados recebidos! Agora informe o protocolo do seu
+                        agendamento e anexe a foto do material.
+                    </p>
+
+                    <form class="upload-form">
+
+                        <label for="uploadProtocol">Protocolo</label>
+                        <input
+                            type="text"
+                            id="uploadProtocol"
+                            name="protocol"
+                            placeholder="Ex: ECO-2026-1001"
+                            maxlength="30"
+                            required
+                        >
+
+                        <label for="uploadPhoto">Foto do resíduo</label>
+                        <input
+                            type="file"
+                            id="uploadPhoto"
+                            name="photo"
+                            accept="image/*"
+                            required
+                        >
+
+                        <button type="submit" class="upload-button">
+                            Enviar foto
+                        </button>
+
+                    </form>
+
+                    <a class="upload-voltar" href="#agendamento">← Voltar aos dados</a>
+
+                </div>
 
             </section>
 
@@ -193,6 +290,7 @@
 
         <div class="right-column">
 
+            <!-- SALDO ECOLÓGICO -->
             <section class="balance-card" id="extrato">
 
                 <span class="card-label">
@@ -273,6 +371,7 @@
 
     </main>
 
+    <!-- TELA 6 -->
 
     <div class="newsletter-overlay" id="newsletterModal">
 
