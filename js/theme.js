@@ -1,58 +1,26 @@
+/* Tema claro/escuro compartilhado com persistência em uma única chave. */
+(function () {
+  'use strict';
+  const CHAVE_TEMA = 'ecosp_tema';
+  const botao = document.getElementById('btn-tema');
+  const raiz = document.documentElement;
 
-// ALTERNADOR DE TEMA (CLARO / ESCURO)
-
-const themeButton = document.querySelector(".theme-button");
-const THEME_KEY = "ecosp-tema";
-
-
-// APLICAR TEMA
-
-function aplicarTema(tema) {
-
-    document.documentElement.setAttribute("data-theme", tema);
-
-    if (themeButton) {
-        themeButton.textContent = tema === "dark" ? "☀️" : "🌙";
-        themeButton.setAttribute("aria-pressed", tema === "dark");
-        themeButton.setAttribute(
-            "aria-label",
-            tema === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
-        );
+  function aplicarTema(tema, salvar = false) {
+    const valor = tema === 'dark' ? 'dark' : 'light';
+    raiz.setAttribute('data-theme', valor);
+    if (botao) {
+      botao.textContent = valor === 'dark' ? '☀️' : '🌙';
+      botao.setAttribute('aria-pressed', String(valor === 'dark'));
+      botao.setAttribute('aria-label', valor === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro');
     }
+    if (salvar) {
+      try { localStorage.setItem(CHAVE_TEMA, valor); }
+      catch (erro) { console.warn('Não foi possível salvar a preferência de tema.', erro); }
+    }
+  }
 
-}
-
-
-// CARREGAR PREFERÊNCIA SALVA (PERSISTE APÓS F5)
-
-let temaSalvo = "light";
-
-try {
-    temaSalvo = localStorage.getItem(THEME_KEY) || "light";
-} catch (erro) {
-    console.warn("localStorage indisponível.");
-}
-
-aplicarTema(temaSalvo);
-
-
-// CLIQUE NO BOTÃO
-
-if (themeButton) {
-
-    themeButton.addEventListener("click", () => {
-
-        const atual = document.documentElement.getAttribute("data-theme");
-        const novo = atual === "dark" ? "light" : "dark";
-
-        aplicarTema(novo);
-
-        try {
-            localStorage.setItem(THEME_KEY, novo);
-        } catch (erro) {
-            console.warn("Não foi possível salvar o tema.");
-        }
-
-    });
-
-}
+  let temaSalvo = 'light';
+  try { temaSalvo = localStorage.getItem(CHAVE_TEMA) || 'light'; } catch (erro) { /* mantém claro */ }
+  aplicarTema(temaSalvo);
+  botao?.addEventListener('click', () => aplicarTema(raiz.dataset.theme === 'dark' ? 'light' : 'dark', true));
+})();

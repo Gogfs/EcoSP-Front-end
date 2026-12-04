@@ -1,0 +1,36 @@
+/* Tela Extrato de Pontos */
+.extrato-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.extrato-header h1 { font-size: clamp(1.55rem, 3vw, 1.9rem); font-weight: 850; letter-spacing: -.03em; }
+.extrato-header p { margin-top: .35rem; color: var(--text-secondary); font-size: .92rem; }
+.extrato-saldo-card { padding: 1.5rem; border: 1px solid var(--brand-soft); border-radius: var(--radius-card); background: linear-gradient(120deg, var(--brand-tint), var(--bg-surface)); box-shadow: var(--shadow-card); }
+.extrato-saldo-label { color: var(--text-secondary); font-size: .76rem; font-weight: 800; letter-spacing: .06em; }
+.extrato-saldo-valor { margin: .45rem 0; color: var(--brand-primary); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 850; font-variant-numeric: tabular-nums; }
+.extrato-saldo-meta { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; color: var(--text-secondary); font-size: .83rem; }
+.extrato-saldo-meta strong { color: var(--brand-text-accent); }
+.extrato-metas { margin-top: 1rem; }
+.extrato-metas-head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; font-size: .82rem; font-weight: 700; }
+.extrato-progress { height: 10px; border-radius: 99px; background: var(--bg-surface-muted); overflow: hidden; }
+.extrato-progress > span { display: block; width: 75%; height: 100%; background: var(--brand-gradient); border-radius: inherit; }
+.impacto-extrato { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.impacto-item { padding: 1.1rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: var(--shadow-card); }
+.impacto-item span { font-size: 1.4rem; }
+.impacto-item strong { display: block; margin: .35rem 0 .15rem; font-size: 1.25rem; }
+.impacto-item small { color: var(--text-secondary); font-size: .72rem; font-weight: 750; }
+.historico-section { margin-top: 1.75rem; }
+.historico-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+.historico-heading h2 { font-size: 1.15rem; font-weight: 850; }
+.historico-heading p { color: var(--text-secondary); font-size: .8rem; }
+.tabela-wrapper { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.tabela-historico { width: 100%; border-collapse: collapse; min-width: 720px; text-align: left; }
+.tabela-historico th, .tabela-historico td { padding: .9rem 1rem; border-bottom: 1px solid var(--border-subtle); font-size: .82rem; }
+.tabela-historico th { color: var(--text-secondary); background: var(--bg-surface-muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+.tabela-historico tbody tr:last-child td { border-bottom: 0; }
+.tabela-historico td:first-child { white-space: nowrap; }
+.pontos-entrada { color: #059669; font-weight: 800; white-space: nowrap; }
+.pontos-saida { color: var(--state-error); font-weight: 800; white-space: nowrap; }
+.status-historico { display: inline-flex; padding: .25rem .6rem; border-radius: 99px; background: var(--state-success-bg); color: #047857; font-size: .7rem; font-weight: 800; white-space: nowrap; }
+.status-historico.saida { background: var(--brand-tint); color: var(--brand-text-accent); }
+.historico-vazio { padding: 2rem; text-align: center; color: var(--text-secondary); }
+[data-theme="dark"] .extrato-saldo-card { background: linear-gradient(120deg, rgba(255,122,26,.13), var(--bg-surface)); border-color: rgba(255,122,26,.35); }
+@media (max-width: 760px) { .impacto-extrato { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .impacto-item { padding: .9rem; } .historico-heading { align-items: flex-start; flex-direction: column; } }
