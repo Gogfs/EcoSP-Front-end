@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FF7A1A">
-  <meta name="description" content="EcoSP Experience: acompanhe seu impacto ambiental, encontre ecopontos e resgate benefícios sustentáveis.">
+  <meta name="description"
+    content="EcoSP Experience: acompanhe seu impacto ambiental, encontre ecopontos e resgate benefícios sustentáveis.">
   <title>EcoSP Experience — Sustentabilidade em São Paulo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,15 +17,18 @@
   <link rel="stylesheet" href="css/ecopontos.css">
   <link rel="stylesheet" href="css/extrato.css">
   <link rel="stylesheet" href="css/recompensas.css">
+  <link rel="stylesheet" href="css/formulario.css">
   <link rel="stylesheet" href="css/responsivo.css">
 </head>
+
 <body>
   <div class="splash" role="status" aria-label="Carregando EcoSP Experience">
     <div class="splash__conteudo">
       <span class="splash__logo" aria-hidden="true">♻️</span>
       <p class="splash__titulo">EcoSP Experience</p>
       <p class="splash__subtitulo">Iniciando totem sustentável...</p>
-      <div class="splash__barra" role="progressbar" aria-label="Progresso do carregamento" aria-valuemin="0" aria-valuemax="100">
+      <div class="splash__barra" role="progressbar" aria-label="Progresso do carregamento" aria-valuemin="0"
+        aria-valuemax="100">
         <div class="splash__preenchimento"></div>
       </div>
       <span class="splash__porcentagem" aria-hidden="true"></span>
@@ -33,16 +38,19 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#inicio" class="brand" data-target="tela-inicio" aria-label="Ir para Início EcoSP">
-        <span class="brand-icon" aria-hidden="true">♻</span>
-        <span class="brand-text"><strong>EcoSP</strong><small>Totem &amp; App Experience</small></span>
+        <div class="logo">
+          <span>♻</span> EcoSP Experience
+        </div>
       </a>
       <nav class="nav-desktop" aria-label="Navegação principal">
         <button type="button" class="nav-link active" data-target="tela-inicio" aria-current="page">Início</button>
         <button type="button" class="nav-link" data-target="tela-ecopontos">Ecopontos</button>
         <button type="button" class="nav-link" data-target="tela-extrato">Extrato de Pontos</button>
         <button type="button" class="nav-link" data-target="tela-recompensas">Recompensas</button>
+        <button type="button" class="nav-link" data-target="tela-formulario">Registrar Descarte</button>
       </nav>
-      <button type="button" id="btn-tema" class="theme-toggle" aria-label="Ativar tema escuro" aria-pressed="false" title="Alternar tema">🌙</button>
+      <button type="button" id="btn-tema" class="theme-toggle" aria-label="Ativar tema escuro" aria-pressed="false"
+        title="Alternar tema">🌙</button>
     </div>
   </header>
 
@@ -53,7 +61,8 @@
         <div class="left-column">
           <section class="hero">
             <h1 id="titulo-inicio">Sua ação transforma São Paulo</h1>
-            <p>Entregue seus resíduos nos postos autorizados, acumule EcoPoints e resgate benefícios exclusivos para o cidadão paulistano. Cada atitude conta para uma cidade mais limpa e sustentável.</p>
+            <p>Entregue seus resíduos nos postos autorizados, acumule EcoPoints e resgate benefícios exclusivos para o
+              cidadão paulistano. Cada atitude conta para uma cidade mais limpa e sustentável.</p>
             <div class="hero-buttons">
               <button type="button" class="btn-primary" data-target="tela-ecopontos">📍 Encontrar Ecopontos</button>
               <button type="button" class="btn-secondary" data-target="tela-recompensas">🎁 Ver Recompensas</button>
@@ -76,21 +85,36 @@
             <span class="card-label" id="titulo-saldo-home">MEU SALDO ECOLÓGICO</span>
             <div class="balance-value"><span id="home-saldo">1.250</span> <small>pts</small></div>
             <span class="level">☀️ Cidadão Sustentável • Nível Prata</span>
-            <div class="goal-heading"><span>Meta Mensal de Reciclagem</span><strong id="home-meta-percentual">75%</strong></div>
-            <div class="progress-bar" role="progressbar" aria-label="Meta mensal de reciclagem" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" id="home-progress-bar">
+            <div class="goal-heading"><span>Meta Mensal de Reciclagem</span><strong
+                id="home-meta-percentual">75%</strong></div>
+            <div class="progress-bar" role="progressbar" aria-label="Meta mensal de reciclagem" aria-valuenow="75"
+              aria-valuemin="0" aria-valuemax="100" id="home-progress-bar">
               <div class="progress"></div>
             </div>
             <p class="goal-note">Continue reciclando para alcançar o próximo nível e liberar novos benefícios.</p>
-            <button type="button" class="btn-secondary home-view-statement" data-target="tela-extrato">Ver meu extrato →</button>
+            <button type="button" class="btn-secondary home-view-statement" data-target="tela-extrato">Ver meu extrato
+              →</button>
           </section>
 
           <section class="impact" aria-labelledby="titulo-impacto-home">
             <h2 id="titulo-impacto-home">🌎 Impacto Gerado</h2>
             <div class="impact-grid">
-              <article class="impact-card"><span aria-hidden="true">🌿</span><h3>18,5</h3><p>KG CO₂ EVITADO</p></article>
-              <article class="impact-card"><span aria-hidden="true">💧</span><h3>340</h3><p>LITROS DE ÁGUA</p></article>
-              <article class="impact-card"><span aria-hidden="true">⚡</span><h3>42</h3><p>KWH DE ENERGIA</p></article>
-              <article class="impact-card"><span aria-hidden="true">🌳</span><h3>3</h3><p>ÁRVORES SALVAS</p></article>
+              <article class="impact-card"><span aria-hidden="true">🌿</span>
+                <h3>18,5</h3>
+                <p>KG CO₂ EVITADO</p>
+              </article>
+              <article class="impact-card"><span aria-hidden="true">💧</span>
+                <h3>340</h3>
+                <p>LITROS DE ÁGUA</p>
+              </article>
+              <article class="impact-card"><span aria-hidden="true">⚡</span>
+                <h3>42</h3>
+                <p>KWH DE ENERGIA</p>
+              </article>
+              <article class="impact-card"><span aria-hidden="true">🌳</span>
+                <h3>3</h3>
+                <p>ÁRVORES SALVAS</p>
+              </article>
             </div>
           </section>
         </div>
@@ -117,34 +141,63 @@
     <!-- TELA 3: EXTRATO DE PONTOS -->
     <section id="tela-extrato" class="tela" aria-labelledby="titulo-extrato">
       <header class="extrato-header">
-        <div><h1 id="titulo-extrato">Meu Extrato de Pontos</h1><p>Acompanhe seu saldo, suas metas e o impacto positivo das suas ações.</p></div>
+        <div>
+          <h1 id="titulo-extrato">Meu Extrato de Pontos</h1>
+          <p>Acompanhe seu saldo, suas metas e o impacto positivo das suas ações.</p>
+        </div>
       </header>
       <section class="extrato-saldo-card" aria-label="Resumo do saldo e da meta">
         <span class="extrato-saldo-label">SALDO ACUMULADO</span>
         <div class="extrato-saldo-valor"><span id="extrato-saldo">1.250</span> <small>EcoPoints</small></div>
-        <div class="extrato-saldo-meta"><strong>☀️ Cidadão Sustentável • Nível Prata</strong><span>•</span><span>Meta mensal de reciclagem</span></div>
+        <div class="extrato-saldo-meta"><strong>☀️ Cidadão Sustentável • Nível Prata</strong><span>•</span><span>Meta
+            mensal de reciclagem</span></div>
         <div class="extrato-metas">
-          <div class="extrato-metas-head"><span>Progresso da meta</span><strong id="extrato-meta-percentual">75%</strong></div>
-          <div class="extrato-progress" role="progressbar" aria-label="Progresso da meta mensal" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" id="extrato-progress-bar"><span></span></div>
+          <div class="extrato-metas-head"><span>Progresso da meta</span><strong
+              id="extrato-meta-percentual">75%</strong></div>
+          <div class="extrato-progress" role="progressbar" aria-label="Progresso da meta mensal" aria-valuenow="75"
+            aria-valuemin="0" aria-valuemax="100" id="extrato-progress-bar"><span></span></div>
         </div>
       </section>
 
       <section aria-labelledby="titulo-impacto-extrato">
-        <div class="historico-heading" style="margin-top:1.7rem"><h2 id="titulo-impacto-extrato">🌎 Impacto Ambiental Consolidado</h2><p>Indicadores demonstrativos do seu impacto</p></div>
+        <div class="historico-heading" style="margin-top:1.7rem">
+          <h2 id="titulo-impacto-extrato">🌎 Impacto Ambiental Consolidado</h2>
+          <p>Indicadores demonstrativos do seu impacto</p>
+        </div>
         <div class="impacto-extrato">
-          <article class="impacto-item"><span aria-hidden="true">🌿</span><strong>18,5 kg</strong><small>CO₂ EVITADO</small></article>
-          <article class="impacto-item"><span aria-hidden="true">💧</span><strong>340 L</strong><small>ÁGUA POUPADA</small></article>
-          <article class="impacto-item"><span aria-hidden="true">⚡</span><strong>42 kWh</strong><small>ENERGIA ECONOMIZADA</small></article>
-          <article class="impacto-item"><span aria-hidden="true">🌳</span><strong>3</strong><small>ÁRVORES SALVAS</small></article>
+          <article class="impacto-item"><span aria-hidden="true">🌿</span><strong>18,5 kg</strong><small>CO₂
+              EVITADO</small></article>
+          <article class="impacto-item"><span aria-hidden="true">💧</span><strong>340 L</strong><small>ÁGUA
+              POUPADA</small></article>
+          <article class="impacto-item"><span aria-hidden="true">⚡</span><strong>42 kWh</strong><small>ENERGIA
+              ECONOMIZADA</small></article>
+          <article class="impacto-item"><span aria-hidden="true">🌳</span><strong>3</strong><small>ÁRVORES
+              SALVAS</small></article>
         </div>
       </section>
 
       <section class="historico-section" aria-labelledby="titulo-historico">
-        <div class="historico-heading"><h2 id="titulo-historico">Histórico de Movimentações</h2><p>Entradas por descarte e saídas por resgate</p></div>
+        <div class="historico-heading">
+          <h2 id="titulo-historico">Histórico de Movimentações</h2>
+          <p>Entradas por descarte e saídas por resgate</p>
+        </div>
         <div class="tabela-wrapper">
           <table class="tabela-historico">
-            <thead><tr><th>Data</th><th>Ecoponto / Transação</th><th>Material</th><th>Peso</th><th>Pontos</th><th>Status</th></tr></thead>
-            <tbody id="historico-corpo"><tr><td colspan="6" class="historico-vazio">Carregando histórico...</td></tr></tbody>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Ecoponto / Transação</th>
+                <th>Material</th>
+                <th>Peso</th>
+                <th>Pontos</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="historico-corpo">
+              <tr>
+                <td colspan="6" class="historico-vazio">Carregando histórico...</td>
+              </tr>
+            </tbody>
           </table>
         </div>
       </section>
@@ -153,30 +206,123 @@
     <!-- TELA 4: RECOMPENSAS -->
     <section id="tela-recompensas" class="tela" aria-labelledby="titulo-recompensas">
       <header class="recompensas-header">
-        <div><h1 id="titulo-recompensas">Catálogo de Recompensas</h1><p>Troque seus EcoPoints por benefícios municipais e brindes sustentáveis.</p></div>
-        <aside class="saldo-pill" aria-label="Saldo atual de EcoPoints"><span>Saldo disponível:</span><strong id="saldo-usuario-recompensas">1.250 pts</strong></aside>
+        <div>
+          <h1 id="titulo-recompensas">Catálogo de Recompensas</h1>
+          <p>Troque seus EcoPoints por benefícios municipais e brindes sustentáveis.</p>
+        </div>
+        <aside class="saldo-pill" aria-label="Saldo atual de EcoPoints"><span>Saldo disponível:</span><strong
+            id="saldo-usuario-recompensas">1.250 pts</strong></aside>
       </header>
-      <div id="alerta-resgate" class="alerta-resgate hidden" role="alert" aria-live="assertive"><span id="alerta-resgate-texto"></span><button type="button" id="fechar-alerta-resgate" class="btn-fechar-alerta" aria-label="Fechar aviso">✕</button></div>
+      <div id="alerta-resgate" class="alerta-resgate hidden" role="alert" aria-live="assertive"><span
+          id="alerta-resgate-texto"></span><button type="button" id="fechar-alerta-resgate" class="btn-fechar-alerta"
+          aria-label="Fechar aviso">✕</button></div>
       <div id="lista-recompensas" class="recompensas-grid"></div>
+    </section>
+
+    <!-- TELA 5: REGISTRAR DESCARTE -->
+    <section id="tela-formulario" class="tela tela-formulario" aria-labelledby="titulo-formulario">
+      <header class="formulario-header">
+        <span class="formulario-eyebrow">PARTICIPE DA TRANSFORMAÇÃO</span>
+        <h1 id="titulo-formulario">Registrar descarte</h1>
+        <p>Agende sua entrega e registre o material que será destinado à reciclagem.</p>
+      </header>
+
+      <section class="upload-card" id="upload-foto" aria-label="Formulário de agendamento e envio de foto">
+        <div class="upload-etapa" id="agendamento" aria-labelledby="titulo-agendamento">
+          <span class="upload-passo">Passo 1 de 2</span>
+          <h2 id="titulo-agendamento">📅 Agende sua entrega</h2>
+          <p>Preencha seus dados e escolha o ecoponto e o tipo de material que você vai entregar.</p>
+
+          <form class="upload-form" id="form-agendamento">
+            <label for="citizenName">Nome completo</label>
+            <input type="text" id="citizenName" name="citizen_name" placeholder="Ex: Ana Souza" maxlength="150" autocomplete="name" required>
+
+            <label for="citizenEmail">E-mail</label>
+            <input type="email" id="citizenEmail" name="citizen_email" placeholder="Ex: ana@sp.gov.br" maxlength="150" autocomplete="email" required>
+
+            <label for="ecopointId">Ecoponto</label>
+            <select id="ecopointId" name="ecopoint_id" required>
+              <option value="" disabled selected>Selecione um ecoponto</option>
+              <option value="1">Ecoponto Pinheiros</option>
+              <option value="2">Ecoponto Mooca</option>
+              <option value="3">Ecoponto Santana</option>
+              <option value="4">Ecoponto Santo Amaro</option>
+            </select>
+
+            <label for="categoryId">Tipo de material</label>
+            <select id="categoryId" name="category_id" required>
+              <option value="" disabled selected>Selecione o material</option>
+              <option value="1">Plásticos</option>
+              <option value="2">Papéis</option>
+              <option value="3">Metais</option>
+              <option value="4">Vidros</option>
+              <option value="5">Eletrônicos</option>
+            </select>
+
+            <div class="upload-linha">
+              <div>
+                <label for="weightKg">Peso (kg)</label>
+                <input type="number" id="weightKg" name="weight_kg" placeholder="Ex: 2.5" min="0.01" step="0.01" required>
+              </div>
+              <div>
+                <label for="scheduledDate">Data da entrega</label>
+                <input type="date" id="scheduledDate" name="scheduled_date" required>
+              </div>
+            </div>
+
+            <button type="submit" class="upload-button">Continuar para a foto →</button>
+          </form>
+        </div>
+
+        <div class="upload-etapa upload-etapa--foto" id="enviar-foto" aria-labelledby="titulo-envio-foto" hidden>
+          <span class="upload-passo">Passo 2 de 2</span>
+          <h2 id="titulo-envio-foto">📷 Enviar foto do resíduo</h2>
+          <p>Agendamento preparado! Confira o protocolo e anexe uma foto do material.</p>
+
+          <form class="upload-form" id="form-foto" enctype="multipart/form-data">
+            <label for="uploadProtocol">Protocolo</label>
+            <input type="text" id="uploadProtocol" name="protocol" placeholder="Ex: ECO-2026-1001" maxlength="30" readonly required aria-describedby="protocolo-ajuda">
+            <small id="protocolo-ajuda" class="upload-ajuda">Protocolo demonstrativo gerado para este agendamento.</small>
+
+            <label for="uploadPhoto">Foto do resíduo</label>
+            <input type="file" id="uploadPhoto" name="photo" accept="image/*" required>
+            <small class="upload-ajuda">Selecione uma imagem de até 5 MB.</small>
+
+            <button type="submit" class="upload-button">Enviar foto</button>
+            <p class="upload-feedback" id="uploadFeedback" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <button class="upload-voltar" id="voltar-agendamento" type="button">← Voltar aos dados</button>
+        </div>
+      </section>
     </section>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegação móvel">
-    <button type="button" class="bottom-nav-item active" data-target="tela-inicio" aria-current="page"><span aria-hidden="true">🏠</span><span>Início</span></button>
-    <button type="button" class="bottom-nav-item" data-target="tela-ecopontos"><span aria-hidden="true">📍</span><span>Ecopontos</span></button>
-    <button type="button" class="bottom-nav-item" data-target="tela-extrato"><span aria-hidden="true">📊</span><span>Extrato</span></button>
-    <button type="button" class="bottom-nav-item" data-target="tela-recompensas"><span aria-hidden="true">🎁</span><span>Prêmios</span></button>
+    <button type="button" class="bottom-nav-item active" data-target="tela-inicio" aria-current="page"><span
+        aria-hidden="true">🏠</span><span>Início</span></button>
+    <button type="button" class="bottom-nav-item" data-target="tela-ecopontos"><span
+        aria-hidden="true">📍</span><span>Ecopontos</span></button>
+    <button type="button" class="bottom-nav-item" data-target="tela-extrato"><span
+        aria-hidden="true">📊</span><span>Extrato</span></button>
+    <button type="button" class="bottom-nav-item" data-target="tela-recompensas"><span
+        aria-hidden="true">🎁</span><span>Prêmios</span></button>
+    <button type="button" class="bottom-nav-item" data-target="tela-recompensas"><span
+        aria-hidden="true">♻️</span><span>Descarte</span></button>    
   </nav>
 
   <!-- Modal de confirmação de resgate -->
-  <div id="modal-voucher" class="modal-voucher hidden" role="dialog" aria-modal="true" aria-labelledby="modal-voucher-titulo">
+  <div id="modal-voucher" class="modal-voucher hidden" role="dialog" aria-modal="true"
+    aria-labelledby="modal-voucher-titulo">
     <div class="modal-voucher-card">
       <div class="modal-voucher-check" aria-hidden="true">✓</div>
       <h2 id="modal-voucher-titulo">Resgate Confirmado!</h2>
       <p id="voucher-recompensa-nome"></p>
       <div class="voucher-box"><span>Código do Voucher</span><strong id="voucher-codigo">ECOSP-0000-XXXX</strong></div>
       <p id="voucher-saldo-restante" class="voucher-saldo-info"></p>
-      <div class="modal-voucher-acoes"><button type="button" id="copiar-voucher" class="btn-secundario-voucher">Copiar Código</button><button type="button" id="fechar-modal-voucher" class="btn-fechar-voucher">Concluir</button></div>
+      <div class="modal-voucher-acoes"><button type="button" id="copiar-voucher" class="btn-secundario-voucher">Copiar
+          Código</button><button type="button" id="fechar-modal-voucher" class="btn-fechar-voucher">Concluir</button>
+      </div>
     </div>
   </div>
 
@@ -186,7 +332,8 @@
       <button class="newsletter-close" id="closeNewsletter" type="button" aria-label="Fechar janela">&times;</button>
       <div class="newsletter-icon" aria-hidden="true">📬</div>
       <h2 id="newsletter-title">Fique por dentro da EcoSP!</h2>
-      <p>Receba avisos de novos ecopontos em São Paulo, mutirões ecológicos e novidades sobre seus EcoPoints diretamente no seu e-mail.</p>
+      <p>Receba avisos de novos ecopontos em São Paulo, mutirões ecológicos e novidades sobre seus EcoPoints diretamente
+        no seu e-mail.</p>
       <form id="newsletterForm">
         <label class="sr-only" for="newsletterEmail">Seu e-mail</label>
         <input type="email" id="newsletterEmail" placeholder="Digite seu e-mail" autocomplete="email" required>
@@ -204,5 +351,7 @@
   <script src="js/extrato.js" defer></script>
   <script src="js/newsletter.js" defer></script>
   <script src="js/splash.js" defer></script>
+  <script src="js/formulario.js" defer></script>
 </body>
+
 </html>

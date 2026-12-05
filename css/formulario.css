@@ -1,0 +1,228 @@
+/* Tela de registro de descarte — formulário em duas etapas */
+.tela-formulario {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.formulario-header {
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.formulario-eyebrow {
+  display: inline-block;
+  margin-bottom: .55rem;
+  color: var(--brand-text-accent);
+  font-size: .7rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+}
+
+.formulario-header h1 {
+  margin-bottom: .55rem;
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+  font-weight: 850;
+  letter-spacing: -.035em;
+}
+
+.formulario-header p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.upload-card {
+  padding: clamp(1.2rem, 4vw, 2.2rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.upload-etapa[hidden] {
+  display: none !important;
+}
+
+.upload-passo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: .3rem .75rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-tint);
+  color: var(--brand-text-accent);
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.upload-etapa h2 {
+  margin: .85rem 0 .45rem;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  font-weight: 850;
+  letter-spacing: -.025em;
+}
+
+.upload-etapa>p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.upload-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .55rem;
+}
+
+.upload-form label {
+  margin-top: .35rem;
+  color: var(--text-primary);
+  font-size: .82rem;
+  font-weight: 750;
+}
+
+.upload-form input,
+.upload-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .7rem .85rem;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: .88rem;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+.upload-form input::placeholder {
+  color: var(--text-secondary);
+  opacity: .8;
+}
+
+.upload-form input:focus,
+.upload-form select:focus {
+  border-color: var(--brand-primary);
+  outline: 3px solid var(--brand-tint);
+  outline-offset: 1px;
+}
+
+.upload-form input[type="file"] {
+  padding: .55rem;
+}
+
+.upload-form input[type="file"]::file-selector-button {
+  margin-right: .7rem;
+  padding: .45rem .7rem;
+  border: 0;
+  border-radius: 7px;
+  background: var(--brand-tint);
+  color: var(--brand-text-accent);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.upload-form input[readonly] {
+  background: var(--bg-surface-muted);
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.upload-linha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: .35rem;
+}
+
+.upload-linha>div {
+  display: grid;
+  gap: .55rem;
+  min-width: 0;
+}
+
+.upload-button {
+  min-height: 48px;
+  margin-top: .8rem;
+  padding: .8rem 1.1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--brand-gradient);
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 7px 16px rgba(255, 122, 26, .18);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), filter var(--transition-base);
+}
+
+.upload-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 122, 26, .24);
+  filter: saturate(1.08);
+}
+
+.upload-button:active {
+  transform: translateY(0);
+}
+
+.upload-ajuda {
+  color: var(--text-secondary);
+  font-size: .73rem;
+  line-height: 1.45;
+}
+
+.upload-voltar {
+  min-height: 44px;
+  margin-top: .9rem;
+  padding: .55rem .2rem;
+  border: 0;
+  background: transparent;
+  color: var(--brand-text-accent);
+  font-size: .84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.upload-voltar:hover {
+  text-decoration: underline;
+}
+
+.upload-feedback {
+  margin-top: .7rem;
+  padding: .85rem 1rem;
+  border: 1px solid rgba(16, 185, 129, .3);
+  border-radius: 10px;
+  background: var(--state-success-bg);
+  color: var(--text-primary);
+  font-size: .83rem;
+  line-height: 1.55;
+}
+
+.upload-feedback[hidden] {
+  display: none !important;
+}
+
+.upload-feedback.is-error {
+  border-color: rgba(239, 68, 68, .35);
+  background: var(--state-error-bg);
+}
+
+@media (max-width: 560px) {
+  .upload-card {
+    padding: 1.15rem;
+    border-radius: 15px;
+  }
+
+  .upload-linha {
+    grid-template-columns: 1fr;
+    gap: .55rem;
+  }
+
+  .upload-button {
+    width: 100%;
+  }
+}
