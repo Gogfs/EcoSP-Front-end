@@ -233,6 +233,14 @@
           <h2 id="titulo-agendamento">📅 Agende sua entrega</h2>
           <p>Preencha seus dados e escolha o ecoponto e o tipo de material que você vai entregar.</p>
 
+          <p
+              class="upload-feedback"
+              id="agendamentoFeedback"
+              role="status"
+              aria-live="polite"
+              hidden>
+          </p>
+
           <form class="upload-form" id="form-agendamento">
             <label for="citizenName">Nome completo</label>
             <input type="text" id="citizenName" name="citizen_name" placeholder="Ex: Ana Souza" maxlength="150" autocomplete="name" required>
@@ -242,21 +250,12 @@
 
             <label for="ecopointId">Ecoponto</label>
             <select id="ecopointId" name="ecopoint_id" required>
-              <option value="" disabled selected>Selecione um ecoponto</option>
-              <option value="1">Ecoponto Pinheiros</option>
-              <option value="2">Ecoponto Mooca</option>
-              <option value="3">Ecoponto Santana</option>
-              <option value="4">Ecoponto Santo Amaro</option>
+              <option value="" selected disabled>Carregando ecopontos...</option>
             </select>
 
             <label for="categoryId">Tipo de material</label>
             <select id="categoryId" name="category_id" required>
-              <option value="" disabled selected>Selecione o material</option>
-              <option value="1">Plásticos</option>
-              <option value="2">Papéis</option>
-              <option value="3">Metais</option>
-              <option value="4">Vidros</option>
-              <option value="5">Eletrônicos</option>
+              <option value="" selected disabled>Carregando materiais...</option>
             </select>
 
             <div class="upload-linha">
@@ -282,11 +281,11 @@
           <form class="upload-form" id="form-foto" enctype="multipart/form-data">
             <label for="uploadProtocol">Protocolo</label>
             <input type="text" id="uploadProtocol" name="protocol" placeholder="Ex: ECO-2026-1001" maxlength="30" readonly required aria-describedby="protocolo-ajuda">
-            <small id="protocolo-ajuda" class="upload-ajuda">Protocolo demonstrativo gerado para este agendamento.</small>
+            <small id="protocolo-ajuda" class="upload-ajuda">Protocolo gerado pelo servidor após o registro do agendamento.</small>
 
             <label for="uploadPhoto">Foto do resíduo</label>
             <input type="file" id="uploadPhoto" name="photo" accept="image/*" required>
-            <small class="upload-ajuda">Selecione uma imagem de até 5 MB.</small>
+            <small class="upload-ajuda">Selecione a fotografia do resíduo que será vinculada ao agendamento.</small>
 
             <button type="submit" class="upload-button">Enviar foto</button>
             <p class="upload-feedback" id="uploadFeedback" role="status" aria-live="polite" hidden></p>
@@ -307,7 +306,7 @@
         aria-hidden="true">📊</span><span>Extrato</span></button>
     <button type="button" class="bottom-nav-item" data-target="tela-recompensas"><span
         aria-hidden="true">🎁</span><span>Prêmios</span></button>
-    <button type="button" class="bottom-nav-item" data-target="tela-recompensas"><span
+    <button type="button" class="bottom-nav-item" data-target="tela-formulario"><span
         aria-hidden="true">♻️</span><span>Descarte</span></button>    
   </nav>
 
@@ -343,15 +342,19 @@
     </section>
   </div>
 
+  <script src="js/api.js" defer></script>
+
   <script src="js/store.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/theme.js" defer></script>
+
   <script src="js/ecopontos.js" defer></script>
   <script src="js/recompensas.js" defer></script>
+  <script src="js/formulario.js" defer></script>
   <script src="js/extrato.js" defer></script>
+
   <script src="js/newsletter.js" defer></script>
   <script src="js/splash.js" defer></script>
-  <script src="js/formulario.js" defer></script>
 </body>
 
 </html>
