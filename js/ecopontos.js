@@ -1,81 +1,215 @@
-const LABELS_MATERIAIS = {
-  plastico: 'Plásticos', papel: 'Papéis', metal: 'Metais', vidro: 'Vidro', eletronicos: 'Eletrônicos'
-};
-const ECOPONTOS_FALLBACK = [
-  { id: 1, nome: 'Ecoponto Pinheiros', zona: 'Zona Oeste', status: 'Aberto agora', endereco: 'Praça Victor Civita, 100 - Pinheiros', horario: 'Seg a Sáb: 06h às 22h | Dom: 06h às 18h', materiais: ['plastico', 'papel', 'metal', 'vidro', 'eletronicos'] },
-  { id: 2, nome: 'Ecoponto Vila Mariana', zona: 'Zona Sul', status: 'Aberto agora', endereco: 'Rua Maurício Francisco Klabin, 37 - Vila Mariana', horario: 'Seg a Sáb: 06h às 22h | Dom: 06h às 18h', materiais: ['plastico', 'papel', 'metal', 'vidro'] },
-  { id: 3, nome: 'Ecoponto Tatuapé', zona: 'Zona Leste', status: 'Aberto agora', endereco: 'Av. Salim Farah Maluf, 179 - Tatuapé', horario: 'Seg a Sáb: 06h às 22h', materiais: ['plastico', 'papel', 'metal', 'eletronicos'] },
-  { id: 4, nome: 'Ecoponto Santana', zona: 'Zona Norte', status: 'Aberto agora', endereco: 'Av. Zaki Narchi, 360 - Carandiru', horario: 'Seg a Sáb: 06h às 22h | Dom: 06h às 18h', materiais: ['plastico', 'papel', 'vidro'] },
-  { id: 5, nome: 'Ecoponto Bela Vista', zona: 'Zona Central', status: 'Aberto agora', endereco: 'Rua Jaceguai, 67 - Bela Vista', horario: 'Seg a Sáb: 07h às 20h', materiais: ['papel', 'metal', 'eletronicos'] },
-  { id: 6, nome: 'Ecoponto Butantã', zona: 'Zona Oeste', status: 'Aberto agora', endereco: 'Av. Corifeu de Azevedo Marques, 2000 - Butantã', horario: 'Seg a Sáb: 06h às 22h | Dom: 06h às 18h', materiais: ['plastico', 'vidro', 'eletronicos'] }
-];
-let listaEcopontos = [];
+(() => {
+  'use strict';
 
-function escaparHTML(valor) {
-  return String(valor ?? '').replace(/[&<>"']/g, caractere => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[caractere]));
-}
+  const LABELS_MATERIAIS = {
+    plastico: 'Plásticos',
+    papel: 'Papéis',
+    metal: 'Metais',
+    vidro: 'Vidro',
+    eletronicos: 'Eletrônicos'
+  };
 
-async function carregarEcopontos() {
-  try {
-    const response = await fetch('./data/ecopontos.json');
-    if (!response.ok) throw new Error('Falha ao carregar ecopontos.json');
-    const dados = await response.json();
-    if (!Array.isArray(dados)) throw new Error('Formato inválido de ecopontos.json');
-    listaEcopontos = dados;
-  } catch (erro) {
-    console.warn('Usando lista local de ecopontos.', erro);
-    listaEcopontos = ECOPONTOS_FALLBACK;
+  // Os slugs do banco estão no plural em algumas categorias.
+  // Esta conversão mantém os filtros e as classes CSS já existentes.
+  const SLUGS_PARA_FILTRO = {
+    plasticos: 'plastico',
+    papeis: 'papel',
+    metais: 'metal',
+    vidros: 'vidro',
+    eletronicos: 'eletronicos'
+  };
+
+  let listaEcopontos = [];
+  let filtroAtual = 'todos';
+
+  function escaparHTML(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[caractere]));
   }
-  renderizarDestaques();
-  renderizarEcopontos(listaEcopontos);
-}
 
-function htmlMateriais(materiais) {
-  return (materiais || []).map(mat => `<span class="tag-material ${escaparHTML(mat)}">${escaparHTML(LABELS_MATERIAIS[mat] || mat)}</span>`).join('');
-}
+  // Converte a resposta do banco para um formato simples de apresentar.
+  function adaptarEcoponto(registro) {
+    const categorias = Array.isArray(registro.accepted_categories)
+      ? registro.accepted_categories
+      : [];
 
-function renderizarDestaques() {
-  const container = document.getElementById('ecopontos-destaque');
-  if (!container) return;
-  container.innerHTML = listaEcopontos.slice(0, 4).map(ponto => `
-    <article class="ecopoint-card">
-      <span class="zone">${escaparHTML(ponto.zona)}</span>
-      <h3>${escaparHTML(ponto.nome)}</h3>
-      <p>${escaparHTML(ponto.endereco)} · ${(ponto.materiais || []).slice(0, 3).map(mat => escaparHTML(LABELS_MATERIAIS[mat] || mat)).join(', ')}</p>
-      <span class="status">● ${escaparHTML(ponto.status)}</span>
-    </article>
-  `).join('') || '<p>Nenhum ecoponto disponível no momento.</p>';
-}
+    const materiais = categorias.map(categoria => ({
+      id: Number(categoria.id),
+      nome: categoria.name,
+      slug: categoria.slug,
+      filtro: SLUGS_PARA_FILTRO[categoria.slug] || categoria.slug,
+      icone: categoria.icon_name
+    }));
 
-function renderizarEcopontos(dados) {
-  const container = document.getElementById('lista-ecopontos');
-  if (!container) return;
-  if (!dados.length) {
-    container.innerHTML = '<div class="ecopontos-vazio">Nenhum ecoponto encontrado para o material selecionado.</div>';
-    return;
+    return {
+      id: Number(registro.id),
+      nome: registro.name,
+      endereco: registro.address,
+      bairro: registro.neighborhood,
+      horario: registro.operating_hours,
+      telefone: registro.contact_phone,
+      latitude: registro.latitude,
+      longitude: registro.longitude,
+      materiais
+    };
   }
-  container.innerHTML = dados.map(ponto => `
-    <article class="ecoponto-card" tabindex="0">
-      <div>
-        <div class="ecoponto-topo"><span class="badge-zona">${escaparHTML(ponto.zona)}</span><span class="status-aberto">${escaparHTML(ponto.status)}</span></div>
-        <h2 class="ecoponto-nome">${escaparHTML(ponto.nome)}</h2>
-        <p class="ecoponto-info"><span aria-hidden="true">📍</span><span>${escaparHTML(ponto.endereco)}</span></p>
-        <p class="ecoponto-info"><span aria-hidden="true">🕒</span><span>${escaparHTML(ponto.horario)}</span></p>
-      </div>
-      <div class="materiais-lista" aria-label="Materiais aceitos">${htmlMateriais(ponto.materiais)}</div>
-    </article>
-  `).join('');
-}
 
-function configurarFiltrosEcopontos() {
-  const botoes = document.querySelectorAll('.filtro-btn');
-  botoes.forEach(botao => botao.addEventListener('click', () => {
-    botoes.forEach(btn => { btn.classList.remove('active'); btn.setAttribute('aria-pressed', 'false'); });
-    botao.classList.add('active');
-    botao.setAttribute('aria-pressed', 'true');
-    const material = botao.dataset.material;
-    renderizarEcopontos(material === 'todos' ? listaEcopontos : listaEcopontos.filter(ponto => (ponto.materiais || []).includes(material)));
-  }));
-}
+  async function carregarEcopontos() {
+    const containerLista = document.getElementById('lista-ecopontos');
+    const containerDestaques = document.getElementById('ecopontos-destaque');
 
-document.addEventListener('DOMContentLoaded', () => { configurarFiltrosEcopontos(); carregarEcopontos(); });
+    try {
+      if (!window.EcoSPApi || !window.EcoSPApi.ecopoints) {
+        throw new Error('A camada de comunicação com a API não foi carregada.');
+      }
+
+      // Uma única consulta alimenta tanto a página inicial quanto o catálogo.
+      const resposta = await window.EcoSPApi.ecopoints.list();
+
+      if (!Array.isArray(resposta)) {
+        throw new Error('A API retornou um formato de ecopontos inválido.');
+      }
+
+      listaEcopontos = resposta
+        .map(adaptarEcoponto)
+        .sort((a, b) => a.id - b.id);
+
+      renderizarDestaques();
+      aplicarFiltroAtual();
+    } catch (erro) {
+      console.error('[EcoSP] Não foi possível carregar os ecopontos:', erro);
+
+      const mensagem = escaparHTML(erro.message || 'Erro desconhecido ao carregar os ecopontos.');
+
+      if (containerDestaques) {
+        containerDestaques.innerHTML =
+          `<p class="home-loading">Não foi possível carregar os ecopontos. ${mensagem}</p>`;
+      }
+
+      if (containerLista) {
+        containerLista.innerHTML =
+          `<div class="ecopontos-vazio">Não foi possível carregar os ecopontos. ${mensagem}</div>`;
+      }
+    }
+  }
+
+  function htmlMateriais(materiais) {
+    if (!materiais.length) {
+      return '<span class="tag-material">Nenhum material cadastrado</span>';
+    }
+
+    return materiais.map(material => {
+      const classe = escaparHTML(material.filtro);
+      const nome = escaparHTML(material.nome || LABELS_MATERIAIS[material.filtro] || material.slug);
+      return `<span class="tag-material ${classe}">${nome}</span>`;
+    }).join('');
+  }
+
+  function renderizarDestaques() {
+    const container = document.getElementById('ecopontos-destaque');
+    if (!container) return;
+
+    // Os quatro primeiros são definidos pelo menor ID do banco.
+    const destaques = listaEcopontos.slice(0, 4);
+
+    if (!destaques.length) {
+      container.innerHTML = '<p class="home-loading">Nenhum ecoponto cadastrado.</p>';
+      return;
+    }
+
+    container.innerHTML = destaques.map(ponto => {
+      const materiais = ponto.materiais
+        .slice(0, 3)
+        .map(material => escaparHTML(material.nome))
+        .join(', ');
+
+      return `
+        <article class="ecopoint-card">
+          <span class="zone">${escaparHTML(ponto.bairro)}</span>
+          <h3>${escaparHTML(ponto.nome)}</h3>
+          <p>${escaparHTML(ponto.endereco)}${materiais ? ` · ${materiais}` : ''}</p>
+          <span class="status">🕒 ${escaparHTML(ponto.horario)}</span>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderizarEcopontos(dados) {
+    const container = document.getElementById('lista-ecopontos');
+    if (!container) return;
+
+    if (!dados.length) {
+      container.innerHTML =
+        '<div class="ecopontos-vazio">Nenhum ecoponto encontrado para o material selecionado.</div>';
+      return;
+    }
+
+    container.innerHTML = dados.map(ponto => `
+      <article class="ecoponto-card" tabindex="0">
+        <div>
+          <div class="ecoponto-topo">
+            <span class="badge-zona">${escaparHTML(ponto.bairro)}</span>
+            <span class="status-aberto">Ecoponto cadastrado</span>
+          </div>
+          <h2 class="ecoponto-nome">${escaparHTML(ponto.nome)}</h2>
+          <p class="ecoponto-info">
+            <span aria-hidden="true">📍</span>
+            <span>${escaparHTML(ponto.endereco)} - ${escaparHTML(ponto.bairro)}</span>
+          </p>
+          <p class="ecoponto-info">
+            <span aria-hidden="true">🕒</span>
+            <span>${escaparHTML(ponto.horario)}</span>
+          </p>
+          ${ponto.telefone ? `
+            <p class="ecoponto-info">
+              <span aria-hidden="true">☎️</span>
+              <span>${escaparHTML(ponto.telefone)}</span>
+            </p>
+          ` : ''}
+        </div>
+        <div class="materiais-lista" aria-label="Materiais aceitos">
+          ${htmlMateriais(ponto.materiais)}
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function aplicarFiltroAtual() {
+    const filtrados = filtroAtual === 'todos'
+      ? listaEcopontos
+      : listaEcopontos.filter(ponto =>
+          ponto.materiais.some(material => material.filtro === filtroAtual)
+        );
+
+    renderizarEcopontos(filtrados);
+  }
+
+  function configurarFiltrosEcopontos() {
+    const botoes = document.querySelectorAll('.filtro-btn');
+
+    botoes.forEach(botao => {
+      botao.addEventListener('click', () => {
+        botoes.forEach(btn => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-pressed', 'false');
+        });
+
+        botao.classList.add('active');
+        botao.setAttribute('aria-pressed', 'true');
+
+        filtroAtual = botao.dataset.material || 'todos';
+        aplicarFiltroAtual();
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    configurarFiltrosEcopontos();
+    carregarEcopontos();
+  });
+})();
