@@ -2,7 +2,10 @@
 (function () {
   'use strict';
   const KEYS = { saldo: 'ecosp_saldo', historico: 'ecosp_historico' };
-  const SALDO_INICIAL = 1250;
+  // Meta mensal fixa: 1500 pontos equivalem a 100% da barra.
+  const META_PONTOS = 1500;
+  // Cidadão consultado pelo e-mail (dados vindos do banco). Fica só em memória.
+  let cidadao = null;
 
   function lerJSON(chave, fallback) {
     try {
@@ -14,18 +17,42 @@
     }
   }
 
+  // Saldo do cidadão consultado pelo e-mail. Retorna null enquanto nenhum e-mail foi consultado.
   function getSaldo() {
-    try {
-      const salvo = localStorage.getItem(KEYS.saldo);
-      if (salvo === null || !Number.isFinite(Number(salvo))) {
-        localStorage.setItem(KEYS.saldo, String(SALDO_INICIAL));
-        return SALDO_INICIAL;
-      }
-      return Math.max(0, Number(salvo));
-    } catch (erro) {
-      console.warn('Armazenamento local indisponível; usando saldo inicial.', erro);
-      return SALDO_INICIAL;
-    }
+    return cidadao ? cidadao.saldo : null;
+  }
+
+  function getCidadao() {
+    return cidadao ? { ...cidadao } : null;
+  }
+
+  function setCidadao(dados) {
+    const saldo = Number(dados?.saldo);
+    if (!Number.isFinite(saldo)) throw new Error('Saldo inválido.');
+    cidadao = { email: dados.email || '', nome: dados.nome || '', saldo: Math.max(0, Math.floor(saldo)) };
+    notificar('cidadao');
+    return getCidadao();
+  }
+
+  function limparCidadao() {
+    cidadao = null;
+    notificar('cidadao');
+  }
+
+  // Nível conforme o saldo: 0–499 Bronze, 500–1099 Prata, 1100 em diante Ouro.
+  function calcularNivel(saldo) {
+    const pontos = Number(saldo);
+    if (!Number.isFinite(pontos)) return null;
+    if (pontos >= 1100) return 'Ouro';
+    if (pontos >= 500) return 'Prata';
+    return 'Bronze';
+  }
+
+  // Percentual do saldo em relação à meta fixa (limitado a 100%).
+  function calcularPercentualMeta(saldo) {
+    const pontos = Number(saldo);
+    if (!Number.isFinite(pontos)) return null;
+    return Math.min(100, Math.max(0, Math.round((pontos / META_PONTOS) * 100)));
   }
 
   function getHistorico() {
@@ -39,10 +66,11 @@
 
   function setSaldo(novoSaldo) {
     const valor = Number(novoSaldo);
+    if (!cidadao) throw new Error('Consulte um e-mail antes de alterar o saldo.');
     if (!Number.isFinite(valor) || valor < 0) throw new Error('Saldo inválido.');
-    localStorage.setItem(KEYS.saldo, String(Math.floor(valor)));
+    cidadao.saldo = Math.floor(valor);
     notificar('saldo');
-    return Math.floor(valor);
+    return cidadao.saldo;
   }
 
   function adicionarTransacao(transacao) {
@@ -67,8 +95,10 @@
     }
   }
 
-  window.EcoSPStore = { getSaldo, setSaldo, getHistorico, adicionarTransacao, inicializarHistorico, KEYS };
-  getSaldo();
+  window.EcoSPStore = {
+    getSaldo, setSaldo, getCidadao, setCidadao, limparCidadao, calcularNivel, calcularPercentualMeta,
+    getHistorico, adicionarTransacao, inicializarHistorico, KEYS, META_PONTOS
+  };
   inicializarHistorico();
 
   window.addEventListener('storage', (evento) => {

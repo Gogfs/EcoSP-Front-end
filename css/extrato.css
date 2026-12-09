@@ -34,3 +34,64 @@
 [data-theme="dark"] .extrato-saldo-card { background: linear-gradient(120deg, rgba(255,122,26,.13), var(--bg-surface)); border-color: rgba(255,122,26,.35); }
 @media (max-width: 760px) { .impacto-extrato { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .impacto-item { padding: .9rem; } .historico-heading { align-items: flex-start; flex-direction: column; } }
+
+
+/* Consulta de extrato por e-mail */
+.extrato-email-form {
+  padding: 1.1rem 1.15rem;
+  margin-bottom: 1.45rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: calc(var(--radius-card) - 4px);
+  background: var(--bg-surface);
+  box-shadow: 0 8px 24px rgba(20, 50, 35, .045);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  animation: extratoEmailEntrada .55s ease both;
+}
+.extrato-email-form:focus-within {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 4px var(--brand-soft), 0 10px 28px rgba(20, 50, 35, .07);
+}
+.extrato-email-copy { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; }
+.extrato-email-icon {
+  display: grid; place-items: center; flex: 0 0 42px; height: 42px;
+  border-radius: 13px; color: var(--brand-primary); background: var(--brand-tint);
+  font-size: 1.2rem;
+}
+.extrato-email-copy label { display: block; color: var(--text-primary); font-size: .95rem; font-weight: 800; }
+.extrato-email-copy p { margin-top: .2rem; color: var(--text-secondary); font-size: .78rem; line-height: 1.45; }
+.extrato-email-controls { display: flex; gap: .65rem; }
+.extrato-email-controls input {
+  flex: 1; min-width: 0; padding: .78rem .9rem; border: 1px solid var(--border-subtle);
+  border-radius: 11px; outline: none; background: var(--bg-surface); color: var(--text-primary);
+  font: inherit; font-size: .87rem; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.extrato-email-controls input:focus { border-color: var(--brand-primary); box-shadow: 0 0 0 3px var(--brand-soft); }
+.extrato-email-controls input::placeholder { color: var(--text-secondary); opacity: .75; }
+.extrato-email-controls button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  padding: .78rem 1rem; border: 0; border-radius: 11px; cursor: pointer;
+  background: var(--brand-gradient); color: #fff; font: inherit; font-size: .82rem; font-weight: 800;
+  white-space: nowrap; transition: transform .2s ease, filter .2s ease, opacity .2s ease;
+}
+.extrato-email-controls button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.04); }
+.extrato-email-controls button:active:not(:disabled) { transform: translateY(0); }
+.extrato-email-controls button:disabled { cursor: wait; opacity: .75; }
+.extrato-email-feedback { min-height: 1.1rem; margin-top: .55rem; font-size: .76rem; color: var(--text-secondary); }
+.extrato-email-feedback:empty { display: none; }
+.extrato-email-feedback.erro { color: var(--state-error); }
+.extrato-email-feedback.sucesso { color: #059669; }
+.extrato-email-feedback.carregando { color: var(--brand-text-accent); }
+.extrato-spinner {
+  width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff; border-radius: 50%; animation: extratoGirar .7s linear infinite;
+}
+@keyframes extratoEmailEntrada { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes extratoGirar { to { transform: rotate(360deg); } }
+@media (max-width: 560px) {
+  .extrato-email-controls { flex-direction: column; }
+  .extrato-email-controls button { width: 100%; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .extrato-email-form, .extrato-spinner { animation: none; }
+  .extrato-email-form, .extrato-email-controls input, .extrato-email-controls button { transition: none; }
+}

@@ -144,6 +144,38 @@
   font-weight: 800;
 }
 
+.tela-inicio .ecopoint-topo {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.tela-inicio .ecopoint-funcionamento {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: .68rem;
+  font-weight: 800;
+}
+
+.tela-inicio .ecopoint-funcionamento.aberto {
+  background: var(--state-success-bg);
+  color: #047857;
+}
+
+.tela-inicio .ecopoint-funcionamento.fechado {
+  background: var(--state-error-bg);
+  color: #B91C1C;
+}
+
+[data-theme="dark"] .tela-inicio .ecopoint-funcionamento.aberto {
+  color: var(--state-success);
+}
+
+[data-theme="dark"] .tela-inicio .ecopoint-funcionamento.fechado {
+  color: var(--state-error);
+}
+
 .tela-inicio .ecopoint-card h3 {
   margin-bottom: 7px;
   font-size: .98rem;

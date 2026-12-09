@@ -83,13 +83,13 @@
         <div class="right-column">
           <section class="balance-card" aria-labelledby="titulo-saldo-home">
             <span class="card-label" id="titulo-saldo-home">MEU SALDO ECOLÓGICO</span>
-            <div class="balance-value"><span id="home-saldo">1.250</span> <small>pts</small></div>
-            <span class="level">☀️ Cidadão Sustentável • Nível Prata</span>
+            <div class="balance-value"><span id="home-saldo">—</span> <small>pts</small></div>
+            <span class="level" id="home-nivel" style="visibility:hidden">☀️ Nível —</span>
             <div class="goal-heading"><span>Meta Mensal de Reciclagem</span><strong
-                id="home-meta-percentual">75%</strong></div>
-            <div class="progress-bar" role="progressbar" aria-label="Meta mensal de reciclagem" aria-valuenow="75"
+                id="home-meta-percentual">—</strong></div>
+            <div class="progress-bar" role="progressbar" aria-label="Meta mensal de reciclagem" aria-valuenow="0"
               aria-valuemin="0" aria-valuemax="100" id="home-progress-bar">
-              <div class="progress"></div>
+              <div class="progress" style="width:0%"></div>
             </div>
             <p class="goal-note">Continue reciclando para alcançar o próximo nível e liberar novos benefícios.</p>
             <button type="button" class="btn-secondary home-view-statement" data-target="tela-extrato">Ver meu extrato
@@ -100,19 +100,19 @@
             <h2 id="titulo-impacto-home">🌎 Impacto Gerado</h2>
             <div class="impact-grid">
               <article class="impact-card"><span aria-hidden="true">🌿</span>
-                <h3>18,5</h3>
+                <h3 id="home-impacto-co2">—</h3>
                 <p>KG CO₂ EVITADO</p>
               </article>
               <article class="impact-card"><span aria-hidden="true">💧</span>
-                <h3>340</h3>
+                <h3 id="home-impacto-agua">—</h3>
                 <p>LITROS DE ÁGUA</p>
               </article>
               <article class="impact-card"><span aria-hidden="true">⚡</span>
-                <h3>42</h3>
+                <h3 id="home-impacto-energia">—</h3>
                 <p>KWH DE ENERGIA</p>
               </article>
               <article class="impact-card"><span aria-hidden="true">🌳</span>
-                <h3>3</h3>
+                <h3 id="home-impacto-arvores">—</h3>
                 <p>ÁRVORES SALVAS</p>
               </article>
             </div>
@@ -147,15 +147,29 @@
         </div>
       </header>
       <section class="extrato-saldo-card" aria-label="Resumo do saldo e da meta">
+        <form class="extrato-email-form" id="extrato-email-form" novalidate>
+          <div class="extrato-email-copy">
+            <span class="extrato-email-icon" aria-hidden="true">✉</span>
+            <div>
+              <label for="extrato-email">Consulte seus EcoPoints</label>
+              <p>Informe o e-mail utilizado no cadastro dos seus descartes para buscar seu extrato.</p>
+            </div>
+          </div>
+          <div class="extrato-email-controls">
+            <input id="extrato-email" name="email" type="email" autocomplete="email"
+              placeholder="seuemail@exemplo.com" required aria-describedby="extrato-email-feedback">
+            <button type="submit" id="extrato-email-submit">Consultar extrato <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="extrato-email-feedback" id="extrato-email-feedback" role="status" aria-live="polite"></p>
+        </form>
         <span class="extrato-saldo-label">SALDO ACUMULADO</span>
-        <div class="extrato-saldo-valor"><span id="extrato-saldo">1.250</span> <small>EcoPoints</small></div>
-        <div class="extrato-saldo-meta"><strong>☀️ Cidadão Sustentável • Nível Prata</strong><span>•</span><span>Meta
-            mensal de reciclagem</span></div>
+        <div class="extrato-saldo-valor"><span id="extrato-saldo">—</span> <small>EcoPoints</small></div>
+        <div class="extrato-saldo-meta"><strong id="extrato-nivel" style="visibility:hidden">☀️ Nível —</strong></div>
         <div class="extrato-metas">
           <div class="extrato-metas-head"><span>Progresso da meta</span><strong
-              id="extrato-meta-percentual">75%</strong></div>
-          <div class="extrato-progress" role="progressbar" aria-label="Progresso da meta mensal" aria-valuenow="75"
-            aria-valuemin="0" aria-valuemax="100" id="extrato-progress-bar"><span></span></div>
+              id="extrato-meta-percentual">—</strong></div>
+          <div class="extrato-progress" role="progressbar" aria-label="Progresso da meta mensal" aria-valuenow="0"
+            aria-valuemin="0" aria-valuemax="100" id="extrato-progress-bar"><span style="width:0%"></span></div>
         </div>
       </section>
 
@@ -165,13 +179,13 @@
           <p>Indicadores demonstrativos do seu impacto</p>
         </div>
         <div class="impacto-extrato">
-          <article class="impacto-item"><span aria-hidden="true">🌿</span><strong>18,5 kg</strong><small>CO₂
+          <article class="impacto-item"><span aria-hidden="true">🌿</span><strong id="extrato-impacto-co2">—</strong><small>CO₂
               EVITADO</small></article>
-          <article class="impacto-item"><span aria-hidden="true">💧</span><strong>340 L</strong><small>ÁGUA
+          <article class="impacto-item"><span aria-hidden="true">💧</span><strong id="extrato-impacto-agua">—</strong><small>ÁGUA
               POUPADA</small></article>
-          <article class="impacto-item"><span aria-hidden="true">⚡</span><strong>42 kWh</strong><small>ENERGIA
+          <article class="impacto-item"><span aria-hidden="true">⚡</span><strong id="extrato-impacto-energia">—</strong><small>ENERGIA
               ECONOMIZADA</small></article>
-          <article class="impacto-item"><span aria-hidden="true">🌳</span><strong>3</strong><small>ÁRVORES
+          <article class="impacto-item"><span aria-hidden="true">🌳</span><strong id="extrato-impacto-arvores">—</strong><small>ÁRVORES
               SALVAS</small></article>
         </div>
       </section>
@@ -211,7 +225,7 @@
           <p>Troque seus EcoPoints por benefícios municipais e brindes sustentáveis.</p>
         </div>
         <aside class="saldo-pill" aria-label="Saldo atual de EcoPoints"><span>Saldo disponível:</span><strong
-            id="saldo-usuario-recompensas">1.250 pts</strong></aside>
+            id="saldo-usuario-recompensas">—</strong></aside>
       </header>
       <div id="alerta-resgate" class="alerta-resgate hidden" role="alert" aria-live="assertive"><span
           id="alerta-resgate-texto"></span><button type="button" id="fechar-alerta-resgate" class="btn-fechar-alerta"

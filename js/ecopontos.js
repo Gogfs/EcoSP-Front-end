@@ -110,6 +110,70 @@
     }).join('');
   }
 
+  // Dias da semana usados na leitura do horário de funcionamento (0 = domingo).
+  const DIAS_SEMANA = { dom: 0, seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, sab: 6 };
+  const DIAS_INGLES = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const PADRAO_DIAS = 'seg|ter|qua|qui|sex|sab|dom';
+
+  // Dia da semana e minutos do dia atuais no fuso de São Paulo.
+  function agoraEmSaoPaulo() {
+    const partes = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date());
+    const valor = tipo => partes.find(parte => parte.type === tipo)?.value;
+    return {
+      dia: DIAS_INGLES[valor('weekday')],
+      minutos: Number(valor('hour')) * 60 + Number(valor('minute'))
+    };
+  }
+
+  // Lista os dias de um trecho do horário (ex.: "seg a sab", "dom"); sem dias, vale todos.
+  function diasDoTrecho(texto) {
+    const faixa = texto.match(new RegExp(`\\b(${PADRAO_DIAS})\\w*\\s*(?:a|ate|-)\\s*(${PADRAO_DIAS})`));
+    if (faixa) {
+      const dias = [];
+      for (let d = DIAS_SEMANA[faixa[1]]; ; d = (d + 1) % 7) {
+        dias.push(d);
+        if (d === DIAS_SEMANA[faixa[2]]) break;
+      }
+      return dias;
+    }
+    const unico = texto.match(new RegExp(`\\b(${PADRAO_DIAS})`));
+    return unico ? [DIAS_SEMANA[unico[1]]] : [0, 1, 2, 3, 4, 5, 6];
+  }
+
+  // Retorna true (aberto), false (fechado) ou null quando o horário não pode ser interpretado.
+  function estaAberto(horario) {
+    const texto = String(horario ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const agora = agoraEmSaoPaulo();
+    let interpretado = false;
+
+    if (/24\s*h(oras)?/.test(texto) && !/\d\s*h?\s*(-|as|a)\s*\d/.test(texto)) return true;
+
+    for (const trecho of texto.split('|')) {
+      const horas = trecho.match(/(\d{1,2})(?:[:h](\d{2}))?\s*h?\s*(?:-|as|a)\s*(\d{1,2})(?:[:h](\d{2}))?/);
+      if (!horas) continue;
+      interpretado = true;
+
+      if (!diasDoTrecho(trecho.slice(0, horas.index)).includes(agora.dia)) continue;
+
+      const inicio = Number(horas[1]) * 60 + Number(horas[2] || 0);
+      const fim = Number(horas[3]) * 60 + Number(horas[4] || 0);
+      const dentro = inicio <= fim
+        ? agora.minutos >= inicio && agora.minutos < fim
+        : agora.minutos >= inicio || agora.minutos < fim;
+      if (dentro) return true;
+    }
+
+    return interpretado ? false : null;
+  }
+
+  function htmlFuncionamento(horario) {
+    const aberto = estaAberto(horario);
+    if (aberto === null) return '';
+    return `<div class="ecopoint-topo"><span class="ecopoint-funcionamento ${aberto ? 'aberto' : 'fechado'}">${aberto ? 'Aberto' : 'Fechado'}</span></div>`;
+  }
+
   function renderizarDestaques() {
     const container = document.getElementById('ecopontos-destaque');
     if (!container) return;
@@ -130,7 +194,7 @@
 
       return `
         <article class="ecopoint-card">
-          <span class="zone">${escaparHTML(ponto.bairro)}</span>
+          ${htmlFuncionamento(ponto.horario)}
           <h3>${escaparHTML(ponto.nome)}</h3>
           <p>${escaparHTML(ponto.endereco)}${materiais ? ` · ${materiais}` : ''}</p>
           <span class="status">🕒 ${escaparHTML(ponto.horario)}</span>
@@ -152,10 +216,6 @@
     container.innerHTML = dados.map(ponto => `
       <article class="ecoponto-card" tabindex="0">
         <div>
-          <div class="ecoponto-topo">
-            <span class="badge-zona">${escaparHTML(ponto.bairro)}</span>
-            <span class="status-aberto">Ecoponto cadastrado</span>
-          </div>
           <h2 class="ecoponto-nome">${escaparHTML(ponto.nome)}</h2>
           <p class="ecoponto-info">
             <span aria-hidden="true">📍</span>

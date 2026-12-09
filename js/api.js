@@ -191,8 +191,8 @@ const EcoSPApi = {
 
     
 
-    // histórico do cidadão = endpoint: GET/schedules/citzen.php/{email}
-    citzens: {
+    // histórico do cidadão = endpoint: GET schedules/citizen.php/{email}
+    citizens: {
         getByEmail(email){
             if(!email || !String(email).trim()){
                 throw new Error(
@@ -205,8 +205,33 @@ const EcoSPApi = {
             );
 
             return requisitar(
-                `schedules/citzen.php/${emailCodificado}`
+                `schedules/citizen.php/${emailCodificado}`
             );
+        }
+    },
+
+    // sessão do cidadão (session_start no PHP) = endpoint: session.php
+    session: {
+        get(){
+            return requisitar('session.php', { params: { t: Date.now() } });
+        },
+
+        set(email, nome){
+            return requisitar('session.php', {
+                method: 'POST',
+                body: { email: email, name: nome || '' }
+            });
+        },
+
+        redeem(pontos){
+            return requisitar('session.php', {
+                method: 'POST',
+                body: { action: 'redeem', points: pontos }
+            });
+        },
+
+        clear(){
+            return requisitar('session.php', { method: 'DELETE' });
         }
     }
 };

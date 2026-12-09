@@ -220,6 +220,14 @@
   });
 
 
+  // Volta ao Passo 1 de 2 mantendo os dados já preenchidos
+  if (botaoVoltar) {
+    botaoVoltar.addEventListener('click', function () {
+      limparFeedback(feedbackAgendamento);
+      abrirEtapa(1);
+    });
+  }
+
   // Envio do agendamento
   formAgendamento.addEventListener('submit', async function (evento) {
     evento.preventDefault();
@@ -296,10 +304,18 @@
       // Limpa o feedback anterior da segunda etapa
       limparFeedback(feedbackFoto);
 
-      // Esconde o botão Voltar para evitar duplicação
-      // de agendamentos já registrados no banco
+      // Reinicia o formulário da foto para um novo envio
+      formFoto.reset();
+      campoProtocolo.value = agendamento.protocol;
+      const botaoFoto = formFoto.querySelector('button[type="submit"]');
+      if (botaoFoto) {
+        botaoFoto.disabled = false;
+        botaoFoto.textContent = 'Enviar foto';
+      }
+
+      // Mantém o botão Voltar disponível para retornar ao Passo 1
       if (botaoVoltar) {
-        botaoVoltar.hidden = true;
+        botaoVoltar.hidden = false;
       }
 
       // Avança para o envio da fotografia

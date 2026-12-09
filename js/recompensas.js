@@ -20,7 +20,16 @@ function gerarCodigoVoucher() {
 function atualizarSaldoRecompensas() {
   const saldo = window.EcoSPStore.getSaldo();
   const elemento = document.getElementById('saldo-usuario-recompensas');
-  if (elemento) elemento.textContent = pontosFmt(saldo);
+  if (elemento) elemento.textContent = saldo === null ? '—' : pontosFmt(saldo);
+}
+function exibirAlertaSemEmail() {
+  const alerta = document.getElementById('alerta-resgate');
+  const texto = document.getElementById('alerta-resgate-texto');
+  if (!alerta || !texto) return;
+  texto.textContent = 'Consulte seu e-mail na tela Extrato de Pontos para carregar seu saldo e resgatar recompensas.';
+  alerta.classList.remove('hidden');
+  alerta.classList.add('erro');
+  alerta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function exibirAlertaSaldoInsuficiente(recompensa) {
   const faltam = recompensa.pontos - window.EcoSPStore.getSaldo();
@@ -69,19 +78,45 @@ function renderizarRecompensas() {
       </div>
       <div class="recompensa-footer">
         <strong class="recompensa-custo">${pontosFmt(item.pontos)}</strong>
-        <button type="button" class="btn-resgatar ${saldoAtual < item.pontos ? 'saldo-baixo' : ''}" data-id="${Number(item.id)}" aria-label="Resgatar ${escaparRecompensa(item.titulo)} por ${Number(item.pontos)} pontos">Resgatar</button>
+        <button type="button" class="btn-resgatar ${saldoAtual === null || saldoAtual < item.pontos ? 'saldo-baixo' : ''}" data-id="${Number(item.id)}" aria-label="Resgatar ${escaparRecompensa(item.titulo)} por ${Number(item.pontos)} pontos">Resgatar</button>
       </div>
     </article>
   `).join('');
 }
 
-function realizarResgate(id) {
+function exibirErroResgate(mensagem) {
+  const alerta = document.getElementById('alerta-resgate');
+  const texto = document.getElementById('alerta-resgate-texto');
+  if (!alerta || !texto) return;
+  texto.textContent = mensagem;
+  alerta.classList.remove('hidden');
+  alerta.classList.add('erro');
+  alerta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+let resgateEmAndamento = false;
+
+async function realizarResgate(id) {
+  if (resgateEmAndamento) return;
   const recompensa = listaRecompensas.find(item => Number(item.id) === Number(id));
   if (!recompensa) return;
   const saldoAtual = window.EcoSPStore.getSaldo();
+  if (saldoAtual === null) { exibirAlertaSemEmail(); return; }
   if (saldoAtual < Number(recompensa.pontos)) { exibirAlertaSaldoInsuficiente(recompensa); return; }
 
   ocultarAlertaResgate();
+
+  // O resgate é registrado na sessão do PHP para continuar valendo se a página for atualizada
+  resgateEmAndamento = true;
+  try {
+    await window.EcoSPApi.session.redeem(Number(recompensa.pontos));
+  } catch (erro) {
+    exibirErroResgate(erro.message || 'Não foi possível concluir o resgate. Tente novamente.');
+    return;
+  } finally {
+    resgateEmAndamento = false;
+  }
+
   const novoSaldo = window.EcoSPStore.setSaldo(saldoAtual - Number(recompensa.pontos));
   const codigo = gerarCodigoVoucher();
   const hoje = new Date().toLocaleDateString('pt-BR');
