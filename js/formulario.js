@@ -251,6 +251,14 @@
     }
 
 
+    // Limita o peso informado a 200 kg
+    if (Number(campoPeso.value) > 200) {
+      campoPeso.setCustomValidity('O peso máximo permitido é de 200 kg.');
+      campoPeso.reportValidity();
+      campoPeso.setCustomValidity('');
+      return;
+    }
+
     // Captura o botão de envio
     const botaoEnviar = formAgendamento.querySelector(
       'button[type="submit"]'
@@ -405,6 +413,16 @@
 
 
       console.info('Fotografia vinculada ao agendamento:', resposta.protocol);
+
+      // Após exibir a confirmação, limpa o formulário e volta para a página de Início
+      setTimeout(() => {
+        formAgendamento.reset();
+        formFoto.reset();
+        agendamentoAtual = null;
+        limparFeedback(feedbackFoto);
+        abrirEtapa(1);
+        window.EcoSPNavigation?.abrirTela('tela-inicio');
+      }, 2000);
     } 
     catch (erro) {
       console.error('Erro ao enviar fotografia:', erro);

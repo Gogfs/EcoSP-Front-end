@@ -109,7 +109,7 @@ async function realizarResgate(id) {
   // O resgate é registrado na sessão do PHP para continuar valendo se a página for atualizada
   resgateEmAndamento = true;
   try {
-    await window.EcoSPApi.session.redeem(Number(recompensa.pontos));
+    await window.EcoSPApi.session.redeem(Number(recompensa.pontos), window.EcoSPStore.getCidadao()?.email);
   } catch (erro) {
     exibirErroResgate(erro.message || 'Não foi possível concluir o resgate. Tente novamente.');
     return;

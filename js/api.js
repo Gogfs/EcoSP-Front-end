@@ -1,5 +1,9 @@
 // Endereço base da API do back-end
-const API_BASE = "https://ecosp-back-end.onrender.com/api";
+// No localhost usa o back-end local (XAMPP/Apache); fora dele, usa o Render
+const EXECUTANDO_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+const API_BASE = EXECUTANDO_LOCAL
+    ? `${location.origin}/EcoSP-Back-end/EcoSP/api`
+    : "https://ecosp-back-end.onrender.com/api";
 
 // Construção das URLs
 function montarURL(endpoint, parametros = {}) {
@@ -224,10 +228,10 @@ const EcoSPApi = {
             });
         },
 
-        redeem(pontos){
+        redeem(pontos, email){
             return requisitar('session.php', {
                 method: 'POST',
-                body: { action: 'redeem', points: pontos }
+                body: { action: 'redeem', points: pontos, email: email || '' }
             });
         },
 
