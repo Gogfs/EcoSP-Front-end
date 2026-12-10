@@ -1,5 +1,5 @@
 // Endereço base da API do back-end
-const API_BASE = `${window.location.origin}/EcoSP-Back-end/EcoSP/api`;
+const API_BASE = "https://ecosp-back-end.onrender.com/api";
 
 // Construção das URLs
 function montarURL(endpoint, parametros = {}) {
@@ -78,7 +78,8 @@ async function requisitar(endpoint, opcoes = {}){
     const configuracao = {
         method: method,
         headers: cabecalhos,
-    }
+        credentials: "include"
+    };
 
     // Verifica se o corpo contém um arquivo ou dados JSON
     if(body instanceof FormData){
